@@ -1,8 +1,14 @@
 {
-  "version": "2.30.0",
+  "version": "2.30.1",
   "date": "2026-11-30",
-  "kind": "minor",
+  "kind": "patch",
   "history": [
+    {
+      "version": "2.30.1",
+      "notes": "### Conta somente leitura com MFA obrigatório\n- A conta somente leitura precisa ativar a **verificação em duas etapas** (app autenticador no celular) no primeiro acesso. Até ativar, ela só vê a tela para ativar o MFA.\n- A própria conta somente leitura não consegue desligar o MFA. Se a pessoa perder o celular, o administrador desativa em Usuários e ela ativa de novo no próximo acesso.\n- O Terminal continua fechado para a conta somente leitura: ele é um console de administrador.",
+      "kind": "patch",
+      "date": "2026-11-30"
+    },
     {
       "version": "2.30.0",
       "notes": "### SSH desligado por padrão, ligado pelo painel\n- **Sistema › Servidor › Segurança › Acesso SSH**: liga e desliga o SSH.\n- **Desligado**: o serviço SSH fica parado e a porta 22 **descarta** os pacotes. Quem tenta não recebe resposta nenhuma, como se não houvesse nada ali. O acesso do dia a dia é pelo painel (porta 81) e pelo Terminal do painel.\n- **Ligar** pede a senha do painel. Só administradores mudam. A mudança fica na auditoria, com quem mudou e quando.\n- **Instalação nova** (ISO 2.30) nasce com o SSH **desligado** (`SSH_DEFAULT=\"off\"` no newos.conf).\n- **Servidor atualizado** mantém o SSH como estava (ligado). Para desligar, use o botão na tela.\n- O estado vale depois de reiniciar (unidade `newos-ssh-guard`, que roda depois do nftables).\n- Se o módulo Firewall também bloqueia o SSH, a tela avisa onde liberar.\n\n### Conta somente leitura\n- Em **Usuários › Nova conta**, o perfil agora é **Administrador** ou **Somente leitura**. Basta usuário, nome e e-mail; bom para entregar um acesso ao cliente.\n- **Somente leitura** só olha as telas:\n  - O servidor recusa qualquer alteração (formulários e API), inclusive de telas novas.\n  - Não abre Usuários, Terminal, cofre, Adminer nem downloads de backup e de configuração.\n  - Pode trocar a própria senha e ligar o MFA em Minha conta.\n  - Aparece a etiqueta \"Somente leitura\" no alto da tela.\n- **Acessos**: na conta de cada usuário, a lista das entradas e saídas (data, hora e IP).\n- Antes, conta sem administrador já aparecia como \"leitura\", mas ainda conseguia mudar várias coisas. Agora é leitura de verdade.",
