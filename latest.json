@@ -1,8 +1,14 @@
 {
-  "version": "2.29.0",
-  "date": "2026-11-27",
+  "version": "2.30.0",
+  "date": "2026-11-30",
   "kind": "minor",
   "history": [
+    {
+      "version": "2.30.0",
+      "notes": "### SSH desligado por padrão, ligado pelo painel\n- **Sistema › Servidor › Segurança › Acesso SSH**: liga e desliga o SSH.\n- **Desligado**: o serviço SSH fica parado e a porta 22 **descarta** os pacotes. Quem tenta não recebe resposta nenhuma, como se não houvesse nada ali. O acesso do dia a dia é pelo painel (porta 81) e pelo Terminal do painel.\n- **Ligar** pede a senha do painel. Só administradores mudam. A mudança fica na auditoria, com quem mudou e quando.\n- **Instalação nova** (ISO 2.30) nasce com o SSH **desligado** (`SSH_DEFAULT=\"off\"` no newos.conf).\n- **Servidor atualizado** mantém o SSH como estava (ligado). Para desligar, use o botão na tela.\n- O estado vale depois de reiniciar (unidade `newos-ssh-guard`, que roda depois do nftables).\n- Se o módulo Firewall também bloqueia o SSH, a tela avisa onde liberar.\n\n### Conta somente leitura\n- Em **Usuários › Nova conta**, o perfil agora é **Administrador** ou **Somente leitura**. Basta usuário, nome e e-mail; bom para entregar um acesso ao cliente.\n- **Somente leitura** só olha as telas:\n  - O servidor recusa qualquer alteração (formulários e API), inclusive de telas novas.\n  - Não abre Usuários, Terminal, cofre, Adminer nem downloads de backup e de configuração.\n  - Pode trocar a própria senha e ligar o MFA em Minha conta.\n  - Aparece a etiqueta \"Somente leitura\" no alto da tela.\n- **Acessos**: na conta de cada usuário, a lista das entradas e saídas (data, hora e IP).\n- Antes, conta sem administrador já aparecia como \"leitura\", mas ainda conseguia mudar várias coisas. Agora é leitura de verdade.",
+      "kind": "minor",
+      "date": "2026-11-30"
+    },
     {
       "version": "2.29.0",
       "notes": "### Zabbix e Wazuh pelo NewOS Manager (Manager 1.25)\n- O agente do Manager (newos-link) passa a informar a **versão do Zabbix** (repositório oficial, Zabbix Agent e Zabbix Proxy: pacote e se estão rodando) e o **agente Wazuh** (instalado, versão, conectado, manager, grupo, id). Vai quando muda e a cada 10 minutos.\n- Ordem nova **trocar a versão do Zabbix** (7.0 LTS, 7.4 ou 8.0 LTS), também em massa pelo Manager: o mesmo caminho da tela Monitoramento › Zabbix (repositório oficial + Agent e Proxy instalados). Roda em segundo plano; o Manager recebe **concluído** só se o repositório ficou na versão pedida e o que estava rodando voltou a rodar, senão **falhou** com o motivo.\n- Ordem nova **instalar/ligar o Wazuh**: instala o agente onde falta, religa onde parou e atualiza para a versão padrão (manager e grupo do newos.conf).\n\n### Correção\n- Backup pedido pelo Manager: o agente esperava o backup terminar para seguir; backup com mais de 1 minuto estourava o tempo do ciclo. Agora a tarefa sobe em segundo plano e o sinal conta o andamento.",
