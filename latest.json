@@ -1,8 +1,14 @@
 {
-  "version": "2.35.0",
-  "date": "2026-12-01",
+  "version": "2.36.0",
+  "date": "2026-12-02",
   "kind": "minor",
   "history": [
+    {
+      "version": "2.36.0",
+      "notes": "### Acesso remoto: colaborador (com o NewOS Manager 1.36)\n- Outro analista pode acompanhar uma sessão aberta, **só vendo**:\n    - O NewOS confere o pedido assinado pelo Manager, a sessão do dono aberta e o mesmo equipamento.\n    - Entra na mesma conexão em modo **somente leitura** e descarta teclado, mouse, colar e tamanho de tela do colaborador.\n- No máximo **um** colaborador por sessão. Quando o dono sai, o colaborador sai junto.\n- O painel mostra \"acompanhando Fulano (só vê)\" nas sessões abertas e \"acompanhou\" no histórico.\n\n### Docker: falta de memória e limites\n- Container que o kernel matou por falta de memória mostra **faltou memória** (vezes em 24 h) e o limite atual. É o caso de container \"que fica reiniciando quando uso\".\n- Botão **Limites**: muda memória e CPU na hora (`docker update`, sem recriar nem reiniciar). O valor fica guardado para as próximas atualizações da imagem e respeita o teto do Docker.\n\n### Visual\n- Favicon novo: só o escudo da NewFront, nítido em 16, 32 e 180 px, e não mais o logo inteiro esticado.",
+      "kind": "minor",
+      "date": "2026-12-02"
+    },
     {
       "version": "2.35.0",
       "notes": "### Acesso remoto: confirmação Microsoft a cada conexão (com o NewOS Manager 1.33)\n- Quando a NewFront liga a confirmação Microsoft no Manager, o NewOS **fixa** a empresa, o aplicativo e o grupo do Entra ID na primeira conexão. A partir daí, ele só abre uma sessão se o pedido trouxer o login do analista na Microsoft:\n    - assinado pela Microsoft (o NewOS busca as chaves públicas direto em `login.microsoftonline.com`, nunca pelo Manager);\n    - da empresa e do aplicativo fixados, com o analista no grupo autorizado;\n    - preso àquele pedido (equipamento, protocolo, analista) e de um login feito na hora;\n    - usado uma vez só, mesmo depois de reiniciar o serviço.\n- Assim, **quem invadir o Manager não abre sessão**: a assinatura do Manager sozinha deixa de bastar.\n- O Manager não consegue desligar nem trocar o que ficou fixado. Só o cliente desfaz, em **Acesso remoto › Esquecer a chave do Manager**.\n- A tela do Acesso remoto mostra **Confirmação Microsoft: exigida**, e o histórico mostra a conta Microsoft conferida em cada acesso.\n- Precisa de saída para `login.microsoftonline.com` (443).",
