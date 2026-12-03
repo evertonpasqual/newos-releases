@@ -1,8 +1,14 @@
 {
-  "version": "2.36.0",
+  "version": "2.37.0",
   "date": "2026-12-02",
   "kind": "minor",
   "history": [
+    {
+      "version": "2.37.0",
+      "notes": "### Acesso remoto\n- **Um equipamento, vários acessos:** no cadastro você marca Web, SSH, RDP, VNC e/ou Telnet, cada um com a sua porta (ex.: Proxmox com Web na 8006 e SSH na 22). Não precisa mais cadastrar o mesmo equipamento duas vezes. Cada acesso continua com a sua conferência própria: chave SSH fixada, certificado web fixado e senha própria no cofre.\n- **SSH com servidores que têm várias chaves (ex.: Proxmox):**\n    - O NewOS fixava a chave `ed25519`, mas o guacd negocia a `ecdsa`, e a sessão abortava (\"Aborted. See logs.\").\n    - Agora a chave fixada é a do tipo que o guacd usa.\n    - Os cadastros antigos são corrigidos sozinhos na atualização, só se o servidor ainda apresentar a mesma chave fixada.",
+      "kind": "minor",
+      "date": "2026-12-02"
+    },
     {
       "version": "2.36.0",
       "notes": "### Acesso remoto: colaborador (com o NewOS Manager 1.36)\n- Outro analista pode acompanhar uma sessão aberta, **só vendo**:\n    - O NewOS confere o pedido assinado pelo Manager, a sessão do dono aberta e o mesmo equipamento.\n    - Entra na mesma conexão em modo **somente leitura** e descarta teclado, mouse, colar e tamanho de tela do colaborador.\n- No máximo **um** colaborador por sessão. Quando o dono sai, o colaborador sai junto.\n- O painel mostra \"acompanhando Fulano (só vê)\" nas sessões abertas e \"acompanhou\" no histórico.\n\n### Docker: falta de memória e limites\n- Container que o kernel matou por falta de memória mostra **faltou memória** (vezes em 24 h) e o limite atual. É o caso de container \"que fica reiniciando quando uso\".\n- Botão **Limites**: muda memória e CPU na hora (`docker update`, sem recriar nem reiniciar). O valor fica guardado para as próximas atualizações da imagem e respeita o teto do Docker.\n\n### Visual\n- Favicon novo: só o escudo da NewFront, nítido em 16, 32 e 180 px, e não mais o logo inteiro esticado.",
