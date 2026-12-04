@@ -1,8 +1,14 @@
 {
-  "version": "2.39.0",
+  "version": "2.39.1",
   "date": "2026-12-04",
-  "kind": "minor",
+  "kind": "patch",
   "history": [
+    {
+      "version": "2.39.1",
+      "notes": "- Prometheus › Alvos › FreeSWITCH: novo **Exporter já instalado lá**, para\n  quando o freeswitch_exporter já roda no próprio servidor do FreeSWITCH\n  (porta 9282). Sem senha no NewOS: informe o endereço do exporter e, se ele\n  usa `/probe`, o alvo (ex.: `tcp://localhost201:8021`). Cada servidor vira\n  o job `freeswitch-<id>` com instance = nome, rótulos do cluster e o botão\n  Testar (exporter e ESL ok, chamadas agora). Substitui os jobs extras\n  importados de outro Prometheus.",
+      "kind": "patch",
+      "date": "2026-12-04"
+    },
     {
       "version": "2.39.0",
       "notes": "- Prometheus › Alvos › **FreeSWITCH** (novo, nativo): cadastre cada\n  FreeSWITCH com o IP do event socket (ESL, porta 8021), a senha e o\n  cluster. O NewOS baixa o freeswitch_exporter 1.0.2 (sha256 conferido) no\n  primeiro cadastro e sobe um serviço por servidor\n  (`freeswitch_exporter@<id>`, só em 127.0.0.1, usuário próprio, senha num\n  arquivo que só ele lê). Botão Testar mostra se o ESL respondeu e quantas\n  chamadas há agora; job `freeswitch-<id>` com instance = nome e os rótulos\n  do cluster. Métricas: chamadas e sessões atuais, picos, sessões por\n  segundo, uptime, limite de sessões, hora sincronizada e `freeswitch_up`.\n- Publicada sem o pipeline completo, a pedido (urgência de cliente):\n  conferidos o cadastro, a validação, o YAML gerado, o binário real com as\n  opções usadas e a unit do systemd.",
