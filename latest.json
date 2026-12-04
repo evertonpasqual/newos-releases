@@ -1,8 +1,14 @@
 {
-  "version": "2.37.0",
-  "date": "2026-12-02",
+  "version": "2.38.0",
+  "date": "2026-12-03",
   "kind": "minor",
   "history": [
+    {
+      "version": "2.38.0",
+      "notes": "Correções de segurança vindas da avaliação de 03/12/2026.\n\n### Painel\n- **Bloqueio de senha errada não se burla mais:** o painel confiava no `X-Forwarded-For`, que o navegador escreve; trocando o IP falso a cada tentativa dava para tentar senhas sem limite. Agora vale só o endereço real da conexão, e o bloqueio conta também por usuário (15 tentativas em 5 minutos).\n- **Pedido de outro site recusado:** qualquer ação (POST) vinda de outra página, inclusive de outra porta do mesmo IP (um container, o Grafana), recebe 403.\n- **Sessão derrubada na hora:** conta desativada ou removida sai na hora; trocar a senha derruba as outras sessões abertas dela (um cookie copiado deixa de valer). Quem trocou a própria senha continua logado.\n- nginx do painel não mostra mais a versão.\n\n### Prometheus\n- Não aceita mais ser desligado ou recarregado pela rede (`--web.enable-lifecycle` saiu; recarrega por sinal). Na atualização ele reinicia sozinho com os argumentos novos. O padrão continua \"só este servidor\".\n\n### Zabbix\n- **Instalador do Agent 2 nos hosts:** desliga o comando remoto mesmo que o host já viesse com ele ligado (comenta `AllowKey=system.run…` e `EnableRemoteCommands=1`, guarda cópia `.newos-rc` e grava `DenyKey=system.run[*]`). `status` avisa quando está ligado. Para manter de propósito: `--manter-comandos-remotos`.\n- O editor de arquivo inteiro do painel recusa `AllowKey=system.run`, `EnableRemoteCommands`, `UnsafeUserParameters=1` e `LoadModule`.\n- O NewOS informa ao Manager se o agente ou o proxy dele aceita comando remoto.\n\n### Rede\n- LLMNR e mDNS desligados (avahi mascarado): o servidor não se anuncia mais na rede do cliente.",
+      "kind": "minor",
+      "date": "2026-12-03"
+    },
     {
       "version": "2.37.0",
       "notes": "### Acesso remoto\n- **Um equipamento, vários acessos:** no cadastro você marca Web, SSH, RDP, VNC e/ou Telnet, cada um com a sua porta (ex.: Proxmox com Web na 8006 e SSH na 22). Não precisa mais cadastrar o mesmo equipamento duas vezes. Cada acesso continua com a sua conferência própria: chave SSH fixada, certificado web fixado e senha própria no cofre.\n- **SSH com servidores que têm várias chaves (ex.: Proxmox):**\n    - O NewOS fixava a chave `ed25519`, mas o guacd negocia a `ecdsa`, e a sessão abortava (\"Aborted. See logs.\").\n    - Agora a chave fixada é a do tipo que o guacd usa.\n    - Os cadastros antigos são corrigidos sozinhos na atualização, só se o servidor ainda apresentar a mesma chave fixada.",
