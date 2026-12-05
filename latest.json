@@ -1,8 +1,14 @@
 {
-  "version": "2.39.1",
-  "date": "2026-12-04",
-  "kind": "patch",
+  "version": "2.40.0",
+  "date": "2026-12-05",
+  "kind": "minor",
   "history": [
+    {
+      "version": "2.40.0",
+      "notes": "- Wazuh: **senha de cadastro dos agentes** vinda do NewOS Manager (1.43+).\n  O Manager manda a senha no sinal só quando a deste servidor é diferente\n  (o NewOS informa apenas a impressão, sha256 curto). Ela fica em\n  `/etc/newos/wazuh-enroll.pass` (0600) e, com o agente instalado, em\n  `/var/ossec/etc/authd.pass` (root:wazuh 0640). O agente já cadastrado\n  segue conectado: a senha só é usada num recadastro, então nada reinicia.\n- A instalação do agente (painel, cofre ou Manager) passa\n  `WAZUH_REGISTRATION_PASSWORD` quando há senha, sem mostrá-la no log.\n- Agente padrão agora 4.14.11 (versão do manager da NewFront). Quem estava\n  com `WAZUH_AGENT_VERSION=\"4.14.7-1\"` no `newos.conf` passa para 4.14.11;\n  o agente instalado não muda sozinho.\n- `instalar-node-exporter.sh`: cria o grupo `node_exporter` quando o `useradd`\n  não cria (SUSE/SLES: \"install: invalid group 'node_exporter'\").\n- `instalar-rsyslog.sh`: a fila em disco do encaminhamento diz a pasta\n  (`queue.spoolDirectory`); no SUSE não há `$WorkDirectory` e a fila caía\n  para só memória (\"error creating disk queue\").",
+      "kind": "minor",
+      "date": "2026-12-05"
+    },
     {
       "version": "2.39.1",
       "notes": "- Prometheus › Alvos › FreeSWITCH: novo **Exporter já instalado lá**, para\n  quando o freeswitch_exporter já roda no próprio servidor do FreeSWITCH\n  (porta 9282). Sem senha no NewOS: informe o endereço do exporter e, se ele\n  usa `/probe`, o alvo (ex.: `tcp://localhost201:8021`). Cada servidor vira\n  o job `freeswitch-<id>` com instance = nome, rótulos do cluster e o botão\n  Testar (exporter e ESL ok, chamadas agora). Substitui os jobs extras\n  importados de outro Prometheus.",
