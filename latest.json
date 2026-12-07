@@ -1,8 +1,14 @@
 {
-  "version": "2.42.0",
-  "date": "2026-12-06",
-  "kind": "minor",
+  "version": "2.42.1",
+  "date": "2026-12-07",
+  "kind": "patch",
   "history": [
+    {
+      "version": "2.42.1",
+      "notes": "- **Tela de entrada animada**: uma faísca de luz corre pelas linhas da\n  constelação, acendendo cada ponto ao chegar e passando por todos.\n- **Código do MFA no verso do cartão**: com o MFA ligado, a senha certa não\n  troca mais a tela; o cartão de entrada vira (efeito 3D, com um brilho de\n  vidro passando) e pede o código de 6 dígitos no verso. Senha ou código\n  errado fazem o cartão tremer com o aviso no próprio cartão; \"Voltar ao\n  login\" desvira. Sem JavaScript tudo continua funcionando como antes, e\n  abrir /login/mfa direto mostra o cartão já virado (o `login_mfa.html`\n  saiu; o `login.html` faz as duas faces).\n- Quem pede menos movimento no sistema (`prefers-reduced-motion`) não vê a\n  faísca nem a virada animada.",
+      "kind": "patch",
+      "date": "2026-12-07"
+    },
     {
       "version": "2.42.0",
       "notes": "- **Visual novo do painel, com a identidade NewFront** (a mesma dos\n  relatórios): fonte Lato, azul NewFront e turquesa, títulos em azul com a\n  régua turquesa embaixo e um rótulo espaçado em cima (a seção do menu),\n  tabelas com cabeçalho azul, selos de situação em pílula clara, avisos com\n  barra à esquerda, cartões com cantos retos e os números com a borda\n  turquesa em cima. Claro e escuro.\n- **Menu em vidro**: flutuante, transparente e fosco, com a busca (Ctrl K),\n  as seções em turquesa e o item ativo numa pílula de vidro. Recolhido, vira\n  um trilho de ícones, com o nome ao passar o mouse.\n- **Ícones isométricos novos** (plataforma clara e objeto colorido) em todo o\n  menu e nos cartões do Dashboard.\n- **Login** com a capa do relatório: logo, título com a régua, bloco azul com\n  servidor, versão e suporte, e o formulário num cartão de vidro. As telas de\n  MFA, nova senha, bloqueio e ativação usam o mesmo fundo.\n- O NewOS Manager não muda.",
