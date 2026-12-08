@@ -1,8 +1,14 @@
 {
-  "version": "2.42.2",
-  "date": "2026-12-07",
-  "kind": "patch",
+  "version": "2.43.0",
+  "date": "2026-12-08",
+  "kind": "minor",
   "history": [
+    {
+      "version": "2.43.0",
+      "notes": "- **Wazuh: nome único do agente.** Servidores com o hostname padrão (`NewOS`,\n  `localhost`, `debian`...) eram recusados pelo manager a partir do segundo\n  (\"Duplicate name 'NewOS', rejecting enrollment\"). Agora o agente se cadastra\n  com o hostname quando ele é próprio; senão com o nome do servidor no NewOS\n  Manager; senão com o hostname + o começo do machine-id (ex.: `NewOS-3fa9c1`).\n  Agente já instalado e recusado: \"Instalar e ligar de novo\" (ou o pedido do\n  Manager) corrige o nome e recadastra; agente já cadastrado não muda.\n  Sistema › Servidor › Segurança mostra o nome que será usado.\n- Backup Hyper-V: enquanto o job roda, a tela do job e a Visão geral mostram a\n  VM, o disco, o quanto já foi lido e gravado e a **velocidade da cópia**\n  (MiB/s), atualizando sozinhas.\n- Backup Hyper-V: **avisos explicados**. Checkpoint de produção recusado (ex.:\n  erro 32770) diz o porquê (o VSS de dentro da VM não respondeu), que a cópia\n  é consistente a falhas (como uma queda de energia) e o que fazer (Linux:\n  `hyperv-daemons` com o `hv-vss-daemon` ligado; Ubuntu:\n  `linux-cloud-tools-virtual`; Windows: serviço de integração Backup). VM com\n  checkpoint de outro programa de backup (Veeam, Altaro...) explica o risco.\n  Os avisos aparecem no histórico do job e no e-mail.\n- NShare: com o Servidor NFS desligado, o `nfsdcld` continuava rodando e\n  escrevia \"pipe read failed\" sem parar no syslog, até encher a `/var`\n  (21 GB num dia na VM de teste). Desligar o NFS agora para o `nfsdcld`, e a\n  atualização para o que tiver ficado rodando.\n- **NewOS como VM do Hyper-V**: o `hyperv-daemons` (VSS, troca de dados) vem\n  na ISO e é instalado na atualização quando o NewOS roda no Hyper-V, para o\n  backup do próprio NewOS sair consistente. Fora do Hyper-V os serviços não\n  sobem.",
+      "kind": "minor",
+      "date": "2026-12-08"
+    },
     {
       "version": "2.42.2",
       "notes": "- Backup Hyper-V: o job falhava com \"Access is denied\" quando a pasta dos\n  backups estava numa **pasta remota do NShare** (NAS por SMB, montada como\n  root e 0770) ou dentro de uma pasta que outra conta não atravessa (ex.:\n  `/home/<usuario>`, 0700). A conta de troca do Samba não chegava até a\n  pasta de troca. Agora o compartilhamento de troca grava como root, sem\n  seguir links: o Windows continua enxergando só a pasta de troca.\n- Backup Hyper-V: o erro diz em que passo falhou (lendo a VM, abrindo a\n  pasta de troca, criando o checkpoint, copiando os discos...) e, em \"Access\n  is denied\" ao ler a VM, lembra que o usuário precisa ser administrador do\n  host (conta local que não é o Administrador embutido:\n  `LocalAccountTokenFilterPolicy=1`).\n- Tela de entrada: o verso do cartão (código do MFA) não mostra mais a frente\n  espelhada por cima em alguns navegadores (Safari).\n- Pipeline: o teste do Backup Hyper-V cobre job numa pasta remota do NShare\n  (completo, incremental e restauração bit a bit) e numa pasta fechada em\n  `/home`.",
