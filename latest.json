@@ -1,8 +1,14 @@
 {
-  "version": "2.49.0",
-  "date": "2026-12-11",
+  "version": "2.50.0",
+  "date": "2026-12-15",
   "kind": "minor",
   "history": [
+    {
+      "version": "2.50.0",
+      "notes": "- **Logs: evento do Windows com várias linhas vira uma mensagem só.** Pelo\n  TCP, cada quebra de linha de um evento (NXLog) chegava como mensagem nova\n  e cada linha aparecia como uma fonte (\"Current\", \"Total\", \"NtpServer\",\n  \"VMICTimeProvider\"…). A recepção TCP passou para o `imptcp` com\n  `multiLine`: mensagem nova só começa numa linha com a prioridade do\n  syslog (`<14>…`); as outras linhas juntam na anterior, separadas por\n  ` | `. A atualização já reaplica a recepção. A configuração do NXLog\n  sugerida na tela ganhou uma garantia extra na saída.\n- **Logs: marcar várias fontes** em \"Quem está mandando\": caixa em cada\n  fonte, \"marcar todas\" (as visíveis), filtro por IP, nome ou tag, e as\n  ações **Remover marcadas** e **Aplicar tag** (pelo nome de cada uma ou\n  pelo IP; vazio tira a tag) de uma vez, com o rsyslog aplicado uma vez só.\n- **Logs: rsyslog não trava com mudanças seguidas.** Várias tags aplicadas\n  em poucos segundos reiniciavam o rsyslog mais de 5 vezes em 10 s e o\n  systemd travava o serviço (o NewOS parava de receber logs). Agora o\n  contador é zerado antes de cada reinício.",
+      "kind": "minor",
+      "date": "2026-12-15"
+    },
     {
       "version": "2.49.0",
       "notes": "- **Comentário nas rotas estáticas** (Network › Rotas): campo opcional ao\n  adicionar e coluna editável na tabela (até 80 caracteres), para saber de\n  quem é e para que serve cada rota. Trocar só o comentário não mexe na\n  rede nem pede confirmação. Com mais de 5 rotas aparece um filtro por\n  destino, gateway, interface ou comentário; a tabela do kernel também\n  mostra o comentário.",
