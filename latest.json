@@ -1,8 +1,14 @@
 {
-  "version": "2.52.1",
-  "date": "2026-12-15",
+  "version": "2.52.2",
+  "date": "2026-12-16",
   "kind": "patch",
   "history": [
+    {
+      "version": "2.52.2",
+      "notes": "- **/etc/hosts: o gerenciador de senhas não reescreve mais os IPs.** Mesmo\n  sem o nome `ip` nos campos (2.52.1), um gerenciador de senhas ou o\n  preenchimento automático do navegador ainda escrevia o \"usuário\" salvo do\n  site (um IP) em todos os campos de IP assim que se clicava na tabela. Agora\n  os campos são marcados para os gerenciadores conhecidos ignorarem, e só\n  vale o que a pessoa digita, cola, dita ou apaga no próprio campo; qualquer\n  outra mudança volta ao valor anterior na hora, e de novo ao salvar.\n  Publicada antes do pipeline completo, a pedido.",
+      "kind": "patch",
+      "date": "2026-12-16"
+    },
     {
       "version": "2.52.1",
       "notes": "- **/etc/hosts: o IP de uma linha não volta mais para o de outra.** Em\n  Sistema › Servidor › Identidade e /etc/hosts, todas as linhas tinham o\n  mesmo nome de campo (`ip`), e o preenchimento automático do navegador\n  repunha ou espalhava um IP já digitado por várias linhas (e às vezes na\n  linha vazia do fim, que virava \"Informe ao menos um nome\"). Os campos não\n  têm mais nome reconhecível pelo navegador, e a tabela vai inteira, na\n  ordem da tela, num envio só. O erro agora diz a linha\n  (\"Linha 2: Informe ao menos um nome para…\"). Publicada antes do pipeline\n  completo, a pedido.",
