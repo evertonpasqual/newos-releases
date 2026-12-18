@@ -1,8 +1,14 @@
 {
-  "version": "2.53.0",
+  "version": "2.53.1",
   "date": "2026-12-18",
-  "kind": "minor",
+  "kind": "patch",
   "history": [
+    {
+      "version": "2.53.1",
+      "notes": "- Diagnóstico do Proxmox: a evidência do último backup mostra o ano, o mesmo\n  PBS não aparece repetido e, com certificado vencido, só os nós que pedem\n  ação são listados.\n- Instalador: o ambiente da ISO não se registra mais no Manager. Cada\n  instalação deixava um servidor \"newos-live\" pendente.",
+      "kind": "patch",
+      "date": "2026-12-18"
+    },
     {
       "version": "2.53.0",
       "notes": "- **Módulo Automações, com o diagnóstico do Proxmox.** Cadastre o Proxmox VE e\n  o PBS em Automações › Conexões, com um usuário **só de leitura** (os\n  comandos prontos estão na tela). O NewOS lê a API e responde o checklist de\n  risco do cliente; no NewOS Manager 1.67 o analista pede a coleta ao gerar o\n  Book e só revisa.\n- Além do que já era preenchido à mão (versões, kernel, pacotes, quórum, uso,\n  MFA, backup, restore), aponta o que pode virar problema: disco no fim da\n  vida, storage e PBS que enchem em 90 dias, cluster que não aguenta perder um\n  nó, kernel instalado sem reiniciar, VM ligada sem backup, snapshot\n  esquecido, certificado vencendo, serviço parado e relógio fora de hora.\n- Só faz leitura. O token fica cifrado neste NewOS e nunca vai para o Manager;\n  o certificado do Proxmox é fixado no primeiro acesso e, se mudar, o token não\n  é enviado até alguém aceitar. O que não deu para ler aparece como não\n  coletado, com o motivo.",
