@@ -1,8 +1,14 @@
 {
-  "version": "2.54.0",
+  "version": "2.55.0",
   "date": "2026-12-18",
   "kind": "minor",
   "history": [
+    {
+      "version": "2.55.0",
+      "notes": "- **Automações: vários servidores com o mesmo nome de cluster.** Duas ou mais\n  conexões Proxmox VE com o mesmo nome agora são aceitas (antes dava \"Já existe\n  uma conexão com esse nome\") e o Manager 1.69 junta tudo num ambiente só do\n  checklist e numa seção só do Book. Outro nome é outro cluster. O PBS marcado\n  para o cluster vale para todas as conexões dele.",
+      "kind": "minor",
+      "date": "2026-12-18"
+    },
     {
       "version": "2.54.0",
       "notes": "- **Automações, vários clusters no mesmo cliente.** Cada Proxmox VE em\n  Conexões é um cluster e sai como um ambiente separado no diagnóstico. No PBS\n  você marca quais clusters ele guarda; sem marcar, o NewOS continua achando\n  pelo endereço.\n- **Escolha dos itens coletados, por cluster.** Em Conexões › Itens coletados,\n  o que for desmarcado não é respondido pela coleta e vai para o relatório do\n  cliente como fora do escopo (precisa do NewOS Manager 1.68).\n- PBS fora do ar na coleta: o item diz qual PBS não respondeu, em vez de pedir\n  para cadastrar.",
