@@ -1,8 +1,14 @@
 {
-  "version": "2.56.1",
+  "version": "2.57.0",
   "date": "2026-12-22",
-  "kind": "patch",
+  "kind": "minor",
   "history": [
+    {
+      "version": "2.57.0",
+      "notes": "- **Bareos 26, travado na versão aprovada.** O módulo Backup instala o Bareos\n  26.0.0 de uma cópia nossa dos pacotes oficiais da comunidade, com a\n  assinatura original do Bareos. O repositório público só guarda a versão do\n  momento, então dois NewOS instalados em dias diferentes podiam ficar com\n  versões diferentes, sem teste. O `apt` não troca mais a versão do Bareos\n  sozinho.\n- **Atualizar o Bareos pelo painel** (Backups › Ajustes › Versão do Bareos).\n  Quem está no 25 vê o aviso na Visão geral. O NewOS baixa os pacotes antes de\n  mexer em qualquer coisa, guarda uma cópia do catálogo e da configuração,\n  atualiza, converte o catálogo e confere se o Bareos responde. Rotinas,\n  clientes, histórico e volumes continuam. Não começa com backup em andamento\n  nem com pouco espaço em `/var`.\n- **Backup do sistema com catálogo de um Bareos anterior** é convertido na\n  restauração.\n- **Correção:** numa instalação nova, o destino padrão \"File\" podia ficar com o\n  nome do servidor no lugar do IP, e os clientes remotos não conectavam.\n- `scripts/bareos-mirror.sh` guarda a versão aprovada;\n  `scripts/dev/backup-upgrade-test.sh` testa a migração.",
+      "kind": "minor",
+      "date": "2026-12-22"
+    },
     {
       "version": "2.56.1",
       "notes": "- **Ceph S3: script do usuário sem login.** O `criar-usuario-rgw.sh` agora sai\n  em `http://<NewOS>/dl/criar-usuario-rgw.sh`, como os outros instaladores, e\n  pode ser baixado direto no nó do cluster. Antes, o `wget` ou o `curl`\n  recebiam a página de login no lugar do script. O cartão mostra o comando\n  completo com o botão Copiar: ele baixa o script e o roda dentro do\n  `cephadm shell`.\n- **Ceph S3: formulário igual aos outros cartões.** O botão Adicionar volta a\n  ficar à direita, o formulário passa a ter uma coluna só e o passo a passo fica\n  abaixo da tabela.",
