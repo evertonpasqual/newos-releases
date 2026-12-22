@@ -1,8 +1,14 @@
 {
-  "version": "2.55.0",
-  "date": "2026-12-18",
+  "version": "2.56.0",
+  "date": "2026-12-22",
   "kind": "minor",
   "history": [
+    {
+      "version": "2.56.0",
+      "notes": "- **Ceph S3 (RGW) no Prometheus.** Novo cartão em Monitoramento › Prometheus ›\n  Alvos: espaço, objetos e cotas por **cliente** (usuário do RGW) e por\n  **bucket** dos clusters Ceph que entregam S3. Usa um coletor próprio do NewOS,\n  o `newos-rgw-exporter`, que só lê a API de administração do RGW e foi feito\n  para pesar o mínimo no cluster do cliente:\n  - consulta o RGW a cada 10 min (dá para escolher de 5 a 60 min), e o\n    Prometheus lê o resultado guardado, então os gráficos não ficam com\n    buracos;\n  - cada rodada faz só 1 lista de usuários, 1 consulta por usuário e 1 lista de\n    buckets. Não liga o log de uso e não lê o conteúdo dos buckets;\n  - entende cota por usuário e cota por bucket, inclusive a cota padrão de\n    bucket do usuário. A métrica marca de onde veio a cota (`origem`);\n  - funciona com assinatura S3 v2 ou v4 e com certificado autoassinado do\n    ingress (opção na tela). O botão **Testar** explica a falha: rede, chave\n    errada, falta de permissão ou API de administração desligada.\n- **Script `criar-usuario-rgw.sh`** (link no cartão), para rodar uma vez no\n  `cephadm shell`:\n  - cria o usuário `newos-monitor` só com `users=read; buckets=read;\n    metadata=read`, sem poder criar buckets;\n  - mostra as chaves para colar no NewOS e os endereços do ingress;\n  - com `--nova-chave` troca a chave, com `--remover` apaga o usuário.\n- **Dashboard \"NewOS · Ceph S3 (RGW)\"** com filtros Cluster › Cliente ›\n  Bucket. Mostra:\n  - espaço, objetos, clientes, buckets e crescimento em 24 h;\n  - o maior uso de cota e uma tabela de clientes e de buckets com a % da cota;\n  - gráficos por cliente e por bucket;\n  - a previsão de quando cada cota enche.\n\n  O botão Grafana do cartão baixa a dashboard já presa ao cluster.\n- **Alertas `rgw`** (pacote NewIO):\n  - cota do cliente e do bucket em 80% e 90%, de espaço e de objetos;\n  - cota que enche em menos de 7 dias;\n  - crescimento anormal: mais de 50% e mais de 50 GB em 24 h;\n  - bucket com muitos objetos por shard;\n  - coletor parado ou consulta ao RGW falhando.\n- **Temperatura dos hosts.** O `instalar-node-exporter.sh --configure` agora\n  carrega o driver dos sensores da CPU (Intel `coretemp`, AMD `k10temp`) e o\n  deixa fixo para os próximos boots. Antes, os hosts sem o driver apareciam como\n  \"node_exporter sem hwmon\" na dashboard de temperatura. Em máquina virtual a\n  etapa é pulada. Se o hardware não tiver nenhum sensor no kernel, o script\n  avisa para usar a BMC (iDRAC/iLO) por SNMP.",
+      "kind": "minor",
+      "date": "2026-12-22"
+    },
     {
       "version": "2.55.0",
       "notes": "- **Automações: vários servidores com o mesmo nome de cluster.** Duas ou mais\n  conexões Proxmox VE com o mesmo nome agora são aceitas (antes dava \"Já existe\n  uma conexão com esse nome\") e o Manager 1.69 junta tudo num ambiente só do\n  checklist e numa seção só do Book. Outro nome é outro cluster. O PBS marcado\n  para o cluster vale para todas as conexões dele.",
