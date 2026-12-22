@@ -1,0 +1,41 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+Components: main
+Architectures: amd64
+Suite: bareos
+Codename: Debian_13
+Origin: Bareos
+Label: Bareos
+Date: Fri, 11 Dec 2026 13:21:29 +0000
+Version: 26.0.0~pre1810.f7376a7a1
+MD5Sum:
+ f331e27af8136b23f671497634292cf9   47914 Packages
+ ffb30c2ee8d216abeba1f6431d38cd57   10395 Packages.gz
+ 8b7d6b96406084cacb5656f9ee89f97a    9436 Packages.xz
+ 70ad0ff538aa9903675e3f3207ac1636    7885 Sources
+ 3d5d48d7d830285bd3018b886f4d50bf    2260 Sources.gz
+ 9127726c6b8657dcd9caf8a1b132ee5a    2228 Sources.xz
+SHA256:
+ 69255c0f5a73f5988f4ebeecdcda15e498622fd4338ffaf010138e259c7919d7   47914 Packages
+ 98dd5f1166aac714074fb7e8b90f1053aaa0672d6cf2d80c34ca9050b7e7fa93   10395 Packages.gz
+ a7551742aa633a21213deaf5a54bb93bd6cc98093f72af68563e422837901a26    9436 Packages.xz
+ 5adfb7f2a042ba6d9c2a8d5e2335f706b82999fbf3e8cf301219fbb2fc5c5329    7885 Sources
+ 166f187c283be67da744fa2438e36fa62a6189541bb2ed734f8949166296fbb8    2260 Sources.gz
+ d743167d1e0e42ce7a620ed10a4d4552139666eb50e93bac96769780f19f7135    2228 Sources.xz
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCAAdFiEEgoNM8ALYm6VcHtCqQtokpt/vkScFAmsb+NkACgkQQtokpt/v
+kSdjUw//efmfisZqMmsnKNrgCKeVPcUneEEtaLJFhdvfGficuIp8xtFfGVhvRM6y
+zJSyUMtpS5+hE50cM7BnLAJCCAo2rWWn6Bc2KXFxOspSX/RrazParfvp6Eps1aEb
+pBJ1kMtEeMNwiu0eOabvX+2Z0LCdPzpJfy1Exy4omzNyh/fwiT8AQV36/to1HPH7
+3n67DqyIRjC5N9HJb4S/Sstsp35PtC4r9qGdKc2puCPu9Ki6rLYye1e4wdFd6olH
+Kjad110Oun+ryHr0DlBkJwIkkMIT/pV/S4O+n2C7zN1PkR/akRJwkuzGQ5wMIHNj
+8axj8+kr09qdtu/7M6koQ4ePxVIcWrzMVOTZG6eRuWpZX/D080vSObe82ikV9E+y
+T2HYPFGr+bM4noGmVJsuxfIgKp4FMxM1teDjkUIe3aEaoQ2C1uKsWAzrepWn+1ai
+rNlxxtQOibJkTV0xTg3Ioan+93CVNs9ReUu+GOsUVJv7F0ynSvuaY5ybyTez93B/
+y9hl0Mu1Jewriln2ovgnh16qN2e/c7HKl3KR18Nir4+Z7qrKss2fRWKsQcoFYY+E
+OuL6LZGLGA4hb9g3fjNcGwCJ5Dqgmd2fPIWrTDUJIm8Bco9FUHna6N6vMPpWDSwG
+tst2pbWf8m3CfBnKhlvkq/yGFFrW+3PZD6jVYX2IplyGmGllsO4=
+=mcK4
+-----END PGP SIGNATURE-----

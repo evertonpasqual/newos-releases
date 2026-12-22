@@ -1,0 +1,1021 @@
+Package: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 154
+Depends: bareos-director (= 26.0.0~pre1810.f7376a7a1-4), bareos-storage (= 26.0.0~pre1810.f7376a7a1-4), bareos-client (= 26.0.0~pre1810.f7376a7a1-4)
+Filename: ./amd64/bareos_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 63364
+MD5sum: 38fd6dab5adc6a79430609e31d8fc6d5
+SHA1: abdd082eab4f893d0a99e9272c165d138f1b89e5
+SHA256: 833fa4a7765e196d6616fd15dddc83b484703a3e36d36e6d463c35e56b500c04
+Section: admin
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - metapackage
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ It is efficient and relatively easy to use, while offering many advanced
+ storage management features that make it easy to find and recover lost or
+ damaged files. Due to its modular design, Bareos is scalable from small
+ single computer systems to networks of hundreds of machines.
+ .
+ This metapackage installs the entire suite of Bareos applications: job
+ scheduling, storage control, node connector, and administrative console.
+
+Package: bareos-barri-cli
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 575
+Pre-Depends: debconf (>= 1.4.30) | debconf-2.0
+Filename: ./amd64/bareos-barri-cli_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 216348
+MD5sum: 8a9d6d3777eb1688348da62c68e64023
+SHA1: 432a363e212dd396dedfd3bbd6997ca131d7d434
+SHA256: def098a5885ae3966ec7796ec2f9abd39c6091cacd5681efa6a5931461cd3d98
+Section: python
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - Bareos Recovery Imager (Barri) command line tool
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ This package provides the Bareos Recovery Imager (Barri) command line tool (barri-cli)
+
+Package: bareos-bconsole
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 855
+Pre-Depends: debconf (>= 1.4.30) | debconf-2.0
+Depends: bareos-common (= 26.0.0~pre1810.f7376a7a1-4), libc6 (>= 2.38), libgcc-s1 (>= 3.0), libjansson4 (>= 2.14), libreadline8t64 (>= 6.0), libstdc++6 (>= 14)
+Conflicts: bacula-console
+Replaces: bacula-console
+Filename: ./amd64/bareos-bconsole_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 180440
+MD5sum: 6f2ae6677f6039f8ebbd866a4e308e46
+SHA1: d9f63b52d1ef9549e2eebb011b354a57dcbc55d3
+SHA256: ec0bf61245a3bb71a0c10649070d87c4ad569fb958373790deca9dbb479eed0d
+Section: admin
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - text console
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ The management console allows the administrator or user to
+ communicate with the Bareos Director.
+ .
+ This package provides the text-interface version of the console.
+
+Package: bareos-client
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 154
+Depends: bareos-bconsole (>= 26.0.0~pre1810.f7376a7a1-4), bareos-filedaemon (>= 26.0.0~pre1810.f7376a7a1-4)
+Suggests: bareos-traymonitor
+Filename: ./amd64/bareos-client_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 63192
+MD5sum: 78e6781d0b4411db153b49bf01d1bc59
+SHA1: a243cff3617db4c407fd1c48942b64e74889c33a
+SHA256: 7773c16940286b66f98372c3c81783c29213eb28f455302dd138845b757681d2
+Section: admin
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - client metapackage
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ The package is a metapackage for client installations (file daemon and
+ console).
+
+Package: bareos-common
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 3358
+Pre-Depends: debconf (>= 1.4.30) | debconf-2.0, adduser, coreutils, findutils, grep, gawk, libc-bin, passwd, openssl, sed, libcap2-bin
+Depends: libacl1 (>= 2.2.23), libc6 (>= 2.38), libcap2 (>= 1:2.10), libfmt10 (>= 10.1.1+ds1), libgcc-s1 (>= 3.0), libjansson4 (>= 2.14), liblzo2-2 (>= 2.02), libssl3t64 (>= 3.0.0), libstdc++6 (>= 14), libtirpc3t64 (>= 1.0.2), libxxhash0 (>= 0.8.0-2~), zlib1g (>= 1:1.2.0)
+Conflicts: bacula-common, bacula-director-common
+Filename: ./amd64/bareos-common_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 980384
+MD5sum: f0528a4fadb0bc1746c2864e32695b33
+SHA1: efb04710e12763860a159d99779e5b58fd0fc0e6
+SHA256: caa8fbc41f0a9adff29cbcf6e0643ad8b1e013a4a44464cfd1d0b1e19296866a
+Section: admin
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - common files
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ This package provides files that are useful for other Bareos packages.
+
+Package: bareos-contrib-director-python-plugins
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 165
+Pre-Depends: debconf (>= 1.4.30) | debconf-2.0
+Depends: bareos-common (= 26.0.0~pre1810.f7376a7a1-4), bareos-director-python3-plugin (= 26.0.0~pre1810.f7376a7a1-4)
+Filename: ./amd64/bareos-contrib-director-python-plugins_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 65488
+MD5sum: ea5d9269282fab0cd306fa28dd9fd233
+SHA1: 6233e862073eeb00f0b63b6310ffa54ffc0844a9
+SHA256: f2f16e7b5b4434bc01061e65d9d22d5179cae32460f9d4862cda1c0047d694c0
+Section: python
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - contributed Director plugins
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ This package provides additional Bareos Director Python plugins, not part of the Bareos project.
+
+Package: bareos-contrib-filedaemon-python-plugins
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 364
+Pre-Depends: debconf (>= 1.4.30) | debconf-2.0
+Depends: bareos-common (= 26.0.0~pre1810.f7376a7a1-4), bareos-filedaemon-python3-plugin (= 26.0.0~pre1810.f7376a7a1-4)
+Filename: ./amd64/bareos-contrib-filedaemon-python-plugins_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 98716
+MD5sum: a177ce0ab4532787d78d480e0239d376
+SHA1: 7ed9b57a1019e84fdc51e9f5d003ec799cc3bddc
+SHA256: 779e91820282ef71be1818bf329d977cd8dedf7f83c1f01ceae11e370d99f985
+Section: python
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - contributed File Daemon plugins
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ This package provides additional File Daemon Python plugins, not part of the Bareos project.
+
+Package: bareos-contrib-tools
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 237
+Pre-Depends: debconf (>= 1.4.30) | debconf-2.0
+Depends: python3-bareos, bareos-filedaemon
+Filename: ./amd64/bareos-contrib-tools_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 79452
+MD5sum: 6747c11112bbc1bb68fdb55b0d17df3d
+SHA1: a2357c5c99109fcd4db941837ccd87323c17dd3d
+SHA256: 74bb0440f7ac4505f41c4b9cf4f2579c73f97f4ed9e944b6730a97a3ee6e706a
+Section: admin
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - contributed tools
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ This package provides some additional tools, not part of the Bareos project.
+
+Package: bareos-database-common
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 512
+Pre-Depends: debconf (>= 1.4.30) | debconf-2.0
+Depends: bareos-common (= 26.0.0~pre1810.f7376a7a1-4), bareos-database-postgresql (= 26.0.0~pre1810.f7376a7a1-4), dbconfig-common, lsb-base (>= 3.2-13), libc6 (>= 2.38), libgcc-s1 (>= 3.0), libpq5 (>= 9.0~), libstdc++6 (>= 13)
+Filename: ./amd64/bareos-database-common_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 166652
+MD5sum: 108ad1c1c407ceca536de153af7da1ab
+SHA1: f85229e300b3153cef780a5b75cc2c173be9b7d6
+SHA256: a9dbfefef21aefe14a1b5ba03630f9d982de4b558eae530586a10cb91489006e
+Section: admin
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - common catalog files
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ This package provides generic abstraction libs and files to connect the Bareos
+ Director daemon to a database.
+
+Package: bareos-database-postgresql
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 319
+Pre-Depends: debconf (>= 1.4.30) | debconf-2.0
+Depends: dbconfig-pgsql | dbconfig-no-thanks, lsb-base (>= 3.2-13), postgresql-client
+Suggests: postgresql
+Filename: ./amd64/bareos-database-postgresql_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 73588
+MD5sum: 98f58ad462c89396f4dcdc003278f913
+SHA1: 24e600bd0fb52f3dcecad4c16eafb2c73e73160a
+SHA256: fa058af530c681628eef68d59e9ee10d4ba4a4b6b6b8b798e81491bf08e1ed43
+Section: admin
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - PostgreSQL backend
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ This package provides the functionality to connect the Bareos Director
+ daemon to a PostgreSQL database.
+
+Package: bareos-database-tools
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 1064
+Pre-Depends: debconf (>= 1.4.30) | debconf-2.0
+Depends: bareos-common (= 26.0.0~pre1810.f7376a7a1-4), bareos-database-common (= 26.0.0~pre1810.f7376a7a1-4), lsb-base (>= 3.2-13), libc6 (>= 2.38), libgcc-s1 (>= 3.0), libjansson4 (>= 2.14), libssl3t64 (>= 3.0.0), libstdc++6 (>= 14)
+Conflicts: bacula-sd-mysql, bacula-sd-pgsql, bacula-sd-sqlite3
+Filename: ./amd64/bareos-database-tools_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 303480
+MD5sum: 93be754413973fe89a006994e8d48715
+SHA1: 3c5dca28df9235f3d3e94b8c9cac394c5c3d5efc
+SHA256: 63f9978de4565ae725878a7d3fa142073c51147feefadf75316a7c5d506aaa6c
+Section: admin
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - database tools
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ This package provides tools that requires access to the Bareos database.
+
+Package: bareos-dbg
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 75825
+Depends: bareos-storage (= 26.0.0~pre1810.f7376a7a1-4) | bareos-bconsole (= 26.0.0~pre1810.f7376a7a1-4) | bareos-common (= 26.0.0~pre1810.f7376a7a1-4) | bareos-database-common (= 26.0.0~pre1810.f7376a7a1-4) | bareos-database-postgresql (= 26.0.0~pre1810.f7376a7a1-4) | bareos-database-tools (= 26.0.0~pre1810.f7376a7a1-4) | bareos-director (= 26.0.0~pre1810.f7376a7a1-4) | bareos-filedaemon (= 26.0.0~pre1810.f7376a7a1-4) | bareos-storage (= 26.0.0~pre1810.f7376a7a1-4) | bareos-storage-tape (= 26.0.0~pre1810.f7376a7a1-4) | bareos-storage-fifo (= 26.0.0~pre1810.f7376a7a1-4) | bareos-tools (= 26.0.0~pre1810.f7376a7a1-4)
+Conflicts: bacula-sd-dbg, bacula-sd-mysql-dbg, bacula-sd-pgsql-dbg, bacula-sd-sqlite3-dbg
+Filename: ./amd64/bareos-dbg_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 70749436
+MD5sum: 6ee57d0cb6d1f8ee7ef093eea16beb4b
+SHA1: c9bb9adc899868027d43fb88ecf62b3d3f7970a5
+SHA256: 417de2c4170ac8243a477adbffb3e14bb5a58f8ea270c00ed53533082aefeda2
+Section: debug
+Priority: extra
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - debugging symbols
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ This package provides debugging symbols for Bareos.
+Build-Ids: 0a68e3add183081e785c432e37213f9f741f65be 2034e8e8c18ae0437e8692e82cdb09bd43d80087 24e8ee66c9410f09ae51dc43363bba16d6a01f00 2a40f00881121ba238d14793358804f22ea92e75 2abd8bdb863813f6c6bdd980ae6dbf371aa53fb7 2d049ce503b37741ea95659abc7a5c350e1dc541 2e435d715fdfb1431d7ec1ab145b0939ebc7f453 3f874a1036280e9150f6718096a24c4525867b35 45e209a70d70685df10a293a55955b5104ec110b 49e513e8be5b562e454a3334f91c9724274c8739 4e13b691a7b4e51fd9e47602a72717e4f877a4e1 51032e3d3da706b4051dedabcd4a983bf28dc2b8 5cca9e2ba74d1cb27747b96213ed2f96b916b3ac 5fa296b70f98d82cdecf51d84073ca4db6140867 69250d183d24748a8fd6d837c8991c1e36f2bf2b 6bc6bea3252fb427db65dbe322a2a0c4ace8e382 6bf93d9560e4a36c2ea516e1c8f339980d463889 6ef139eb1af6f77d409c222325501986bb6d0e79 7abaf069392688bf11de2be2da01ffe2beffd6d4 7d1bdcd8ea192c254e44d35e9fa48e924ae830e8 7f7b8674b172634237235a500062a75b69d49c5b 811480ba109adb9a54a89cee37413e99ede3edd8 82253b02cd85e69c3a3b8139526b65bfa0357886 83cc8cc9620d0d695a70f4467ff0f3f21c0ac823 84f7de1ed8ac09d9dbd30985cc86d4d7d8aa6c06 86f89cbb30c9dca4358881c31982f9d0611ae670 8aed876ecad4507ffbcbc72338abac04ca8e45eb 9740415e1193bf65bfc648a8562606b7ebaae469 9b8a7e1e1572b8254c95d75839957f8ecafbbbb3 a2a24c5e727a69f144633971d290771045606c4f ac989d1ba42d6215e2b616fb3968dfd63e4841bc b498e2cd76a771fa430ef218cc8aee2bed3c747a c73041d9ced55a93cca884e9dfa1e20715a96dba c7e21dd4fcf8704e3828b78815cb2b02557f6ef3 d08a991c2fd0a6a5d25631e5653d02eca4ed737d d5233c7fa48a7ce119a66886b667d3c5511a7edc da4bc71ae07ab24472920c549f92d9e5b521c257 dbd0a3ef38f6b1255cf2177c89c8a755a2402fa4 dcc7e4ea99ff7e0f5d3bbbad99fa989d12db65c3 dea006810e7bbc43b7c5ec9ba6811e6daaf6f707 e1ecbcc5fd230b5fcf2968ad5180c0984ff46391 e5333458fb71d5cac6620cadaa5ae53365909771 f12c8f29de1e08b9e4a5586f3bd9eeb93ac5a491 f510bb8591d6e00ba0220b24d787bc5c66ecf0ce fc67f275b0e3927c0221f0bd0e5b88e68e2decab
+
+Package: bareos-director
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 1945
+Pre-Depends: debconf (>= 1.4.30) | debconf-2.0, adduser
+Depends: bareos-common (= 26.0.0~pre1810.f7376a7a1-4), bareos-database-common (= 26.0.0~pre1810.f7376a7a1-4), bareos-database-tools, lsb-base (>= 3.2-13), lsof, bsd-mailx | mailx, libc6 (>= 2.38), libgcc-s1 (>= 3.0), libjansson4 (>= 2.14), libpam0g (>= 0.99.7.1), libssl3t64 (>= 3.0.0), libstdc++6 (>= 14)
+Recommends: logrotate
+Conflicts: bacula-director
+Replaces: bacula-director
+Filename: ./amd64/bareos-director_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 662816
+MD5sum: 289f8c4961dfd10d2bdc45ee8d9a4f4c
+SHA1: 0f1e7bbb7eb259f124dd44b5e62231ccd7eb574e
+SHA256: 5f076f7814b914e2e18efe40cbd2a5ba6a5af89958ca4c7a04586b966e26fecb
+Section: admin
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - director daemon
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ The Bareos Director service supervises all the backup, restore, verify and
+ archive operations. It can run as a daemon or as a foreground service which
+ administrators can use to schedule backups and recover files.
+ .
+ This package contains the Bareos Director daemon.
+
+Package: bareos-director-python-plugins-common
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 168
+Pre-Depends: debconf (>= 1.4.30) | debconf-2.0
+Depends: bareos-common (= 26.0.0~pre1810.f7376a7a1-4)
+Filename: ./amd64/bareos-director-python-plugins-common_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 65408
+MD5sum: a3a84e6595649dbdbe16953320781df7
+SHA1: 72eafb3034e5e46229a6f392374d15d6deca741a
+SHA256: 9bc9096c4f293c1704fc12d5069afb1498f81f4aa7dfd3e2306bca04737ab078
+Section: python
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - director Python plugin common files
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ This package provides common files for both Python director plugins.
+
+Package: bareos-director-python3-plugin
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 245
+Pre-Depends: debconf (>= 1.4.30) | debconf-2.0
+Depends: bareos-common (= 26.0.0~pre1810.f7376a7a1-4), bareos-director (= 26.0.0~pre1810.f7376a7a1-4), bareos-director-python-plugins-common (= 26.0.0~pre1810.f7376a7a1-4), libc6 (>= 2.34), libfmt10 (>= 10.1.1+ds1), libgcc-s1 (>= 3.0), libpython3.13 (>= 3.13.0~rc3), libstdc++6 (>= 14)
+Conflicts: bareos-director-python-plugin
+Replaces: bareos-director-python-plugin
+Provides: bareos-director-python-plugin (= 26.0.0~pre1810.f7376a7a1-4)
+Filename: ./amd64/bareos-director-python3-plugin_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 90076
+MD5sum: 235d525a34807ac127219fa887b70016
+SHA1: eb21ec062edc030e3c7afcaa5fdf17a6ebd546d6
+SHA256: 34a82a2e0dc76e4948542f66aa4191528a49f6d0595ef4857c1fe45b5fb24e99
+Section: python
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - director Python plugin
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ This package provides the Python plugin for the director.
+
+Package: bareos-filedaemon
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 840
+Pre-Depends: debconf (>= 1.4.30) | debconf-2.0, adduser
+Depends: bareos-common (= 26.0.0~pre1810.f7376a7a1-4), lsb-base (>= 3.2-13), lsof, libc6 (>= 2.38), libgcc-s1 (>= 3.0), libjansson4 (>= 2.14), libstdc++6 (>= 14)
+Conflicts: bacula-fd
+Replaces: bacula-fd, bareos-universal-client
+Filename: ./amd64/bareos-filedaemon_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 294216
+MD5sum: eddfdc342d376ebac27478750d85f1a8
+SHA1: d3b4724d0167c910dac4b2d43684460ab55dfb62
+SHA256: 62a5527f98412ade24ff8f66e48109aa225a53afef5c650ab357b8195ee7ec91
+Section: admin
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - file daemon
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ The file daemon has to be installed on the machine to be backed up. It is
+ responsible for providing the file attributes and data when requested by
+ the Director, and also for the file system-dependent part of restoration.
+ .
+ This package contains the Bareos File daemon.
+
+Package: bareos-filedaemon-barri-plugin
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 301
+Pre-Depends: debconf (>= 1.4.30) | debconf-2.0
+Depends: bareos-filedaemon (= 26.0.0~pre1810.f7376a7a1-4), bareos-filedaemon-python-plugins-common (= 26.0.0~pre1810.f7376a7a1-4), libc6 (>= 2.33), libfmt10 (>= 10.1.1+ds1), libgcc-s1 (>= 3.0), libstdc++6 (>= 14)
+Replaces: bareos-filedaemon-barri-python3-plugin
+Filename: ./amd64/bareos-filedaemon-barri-plugin_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 113020
+MD5sum: 2b63fcb1da66690dd80ae90d5cfbe266
+SHA1: 8966c464d6f77290bd69cc175da84e893c0a3d0b
+SHA256: 53ea080795c15cc2a4d0d5e73ea57c573b4a0aa1d5319c4979482416fb37f0c1
+Section: admin
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - file daemon Windows disaster recovery Python plugin
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ This package provides the Bareos Recovery Imager (Barri) plugin for the Bareos File daemon
+
+Package: bareos-filedaemon-grpc-python3-plugin
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 3822
+Pre-Depends: debconf (>= 1.4.30) | debconf-2.0
+Depends: bareos-filedaemon (= 26.0.0~pre1810.f7376a7a1-4), bareos-common, libabsl20240722 (>= 20240722.0-1), libc6 (>= 2.34), libfmt10 (>= 10.1.1+ds1), libgcc-s1 (>= 3.0), libgrpc++1.51t64 (>= 1.51.1), libgrpc29t64 (>= 1.51.1), libprotobuf32t64 (>= 3.21.12), libstdc++6 (>= 14)
+Recommends: python3-dateutil
+Filename: ./amd64/bareos-filedaemon-grpc-python3-plugin_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 583528
+MD5sum: c6102c706347c3595fad03f40a8c602e
+SHA1: 3d816a50e4f62f39f8d5ad75ee3824ae64f55411
+SHA256: 6a32d9aa868ea71e2fafe9c25f35ce230fce6f7956244105e9e184903e51090b
+Section: python
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - file daemon gRPC Python plugin
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ This package provides the gRPC Python plugin for the filedaemon.
+
+Package: bareos-filedaemon-incus-python-plugin
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 211
+Pre-Depends: debconf (>= 1.4.30) | debconf-2.0
+Depends: bareos-common (= 26.0.0~pre1810.f7376a7a1-4), bareos-filedaemon-python3-plugin (= 26.0.0~pre1810.f7376a7a1-4)
+Filename: ./amd64/bareos-filedaemon-incus-python-plugin_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 76116
+MD5sum: f9c79777a13ac2a329eeb23630f14699
+SHA1: 0c4053da5503281a5d5bffeac553f05c8feff81d
+SHA256: 9c36269694b006a324110b33e7fb5abeb39128d9f9f86b1ffe8832c8a1210068
+Section: python
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - file daemon Incus plugin
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ This package provides the Incus Python plugin for the filedaemon.
+
+Package: bareos-filedaemon-ldap-python-plugin
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 183
+Pre-Depends: debconf (>= 1.4.30) | debconf-2.0
+Depends: bareos-common (= 26.0.0~pre1810.f7376a7a1-4), bareos-filedaemon-python3-plugin (= 26.0.0~pre1810.f7376a7a1-4), python3-ldap
+Filename: ./amd64/bareos-filedaemon-ldap-python-plugin_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 68160
+MD5sum: 440089286efcacf388fe348ee6e1d6e8
+SHA1: d434326ccf5d7b2c315af7c5ad006def1fae49e9
+SHA256: 39b52e6c1dbeba1d8deb0aee44f8da3e5a8c38f2a65d7c19d9d971ffff542e22
+Section: python
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - file daemon LDAP plugin
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ This package provides the LDAP Python plugin for the filedaemon.
+
+Package: bareos-filedaemon-libcloud-python-plugin
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 248
+Pre-Depends: debconf (>= 1.4.30) | debconf-2.0
+Depends: bareos-common (= 26.0.0~pre1810.f7376a7a1-4), bareos-filedaemon-python3-plugin (= 26.0.0~pre1810.f7376a7a1-4)
+Filename: ./amd64/bareos-filedaemon-libcloud-python-plugin_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 78664
+MD5sum: 61f91360f488b849a18861a29282562a
+SHA1: 42cb2150d14ce9d42c42e26075d2e060ca0e9766
+SHA256: cd5a68393ea1919ca791903f1fa06cf6057502b7ea268faa677b26e24ffcc38d
+Section: python
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - file daemon Apache Libcloud plugin
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ This package provides the Apache Libcloud Python plugin for the filedaemon.
+
+Package: bareos-filedaemon-mariabackup-python-plugin
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 180
+Pre-Depends: debconf (>= 1.4.30) | debconf-2.0
+Depends: bareos-common (= 26.0.0~pre1810.f7376a7a1-4), bareos-filedaemon-python3-plugin (= 26.0.0~pre1810.f7376a7a1-4)
+Filename: ./amd64/bareos-filedaemon-mariabackup-python-plugin_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 68584
+MD5sum: 3c44f289342dfa5a3e1db0fe060e3e60
+SHA1: 71c4205eb10bff353e3bdbec78f9c84eebf1a82d
+SHA256: 66411c986728d891d6acc594fafd2fd5005400fee43af77a93e0231784d81996
+Section: python
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - file daemon Mariabackup plugin
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ This package provides the Mariabackup Python plugin for the filedaemon.
+
+Package: bareos-filedaemon-percona-xtrabackup-python-plugin
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 181
+Pre-Depends: debconf (>= 1.4.30) | debconf-2.0
+Depends: bareos-common (= 26.0.0~pre1810.f7376a7a1-4), bareos-filedaemon-python3-plugin (= 26.0.0~pre1810.f7376a7a1-4)
+Filename: ./amd64/bareos-filedaemon-percona-xtrabackup-python-plugin_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 68676
+MD5sum: 309ba612754bed99cf61bb13c293be14
+SHA1: 0752f9f91f860956ae76a0e172378dc90f103120
+SHA256: 40d49514bc3af99959be5b69259b5a200922459973b000f318a80d444ca5bb51
+Section: python
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - file daemon Percona XtraBackup plugin
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ This package provides the Percona XtraBackup Python plugin for the filedaemon.
+
+Package: bareos-filedaemon-postgresql-python-plugin
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 229
+Pre-Depends: debconf (>= 1.4.30) | debconf-2.0
+Depends: bareos-common (= 26.0.0~pre1810.f7376a7a1-4), bareos-filedaemon-python3-plugin (= 26.0.0~pre1810.f7376a7a1-4)
+Filename: ./amd64/bareos-filedaemon-postgresql-python-plugin_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 77340
+MD5sum: 851e72287f80a97bc0bb3fc481f2be3b
+SHA1: 32aaae81f63be21cc75c5b5037bfc56cd4bf4f95
+SHA256: 5ba36d1e2118903595b5227fd6ca2182387ec3ea0f68d6c9e98f6ae58b67a208
+Section: python
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - file daemon PostgreSQL plugin
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ This package provides the PostgreSQL Python plugin for the filedaemon.
+
+Package: bareos-filedaemon-python-plugins-common
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 205
+Pre-Depends: debconf (>= 1.4.30) | debconf-2.0
+Depends: bareos-common (= 26.0.0~pre1810.f7376a7a1-4)
+Filename: ./amd64/bareos-filedaemon-python-plugins-common_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 71544
+MD5sum: 23ec3db4354bcfcd17d818cc2fbd1eae
+SHA1: fd4040d6ec9b3422d47b5744d1ce622c94d0fc9f
+SHA256: 0841d0dbcf6fbcb41d42430cfa74be8c5107fef1b8099bedd45c97a60378de0f
+Section: python
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - file daemon Python plugin common files
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ This package provides common files for Python filedaemon plugins.
+
+Package: bareos-filedaemon-python3-plugin
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 293
+Pre-Depends: debconf (>= 1.4.30) | debconf-2.0
+Depends: bareos-filedaemon (= 26.0.0~pre1810.f7376a7a1-4), bareos-filedaemon-python-plugins-common (= 26.0.0~pre1810.f7376a7a1-4), bareos-common, libc6 (>= 2.14), libgcc-s1 (>= 3.0), libpython3.13 (>= 3.13.0~rc3), libstdc++6 (>= 13)
+Recommends: python3-dateutil
+Conflicts: bareos-filedaemon-python-plugin (<< 20.0.0)
+Replaces: bareos-filedaemon-python-plugin
+Provides: bareos-filedaemon-python-plugin (= 26.0.0~pre1810.f7376a7a1-4)
+Filename: ./amd64/bareos-filedaemon-python3-plugin_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 98644
+MD5sum: e717e068b43bdf5971bc74625f4eba22
+SHA1: 10168cab2c1cb332147baed71a4ba4d2c5f1a984
+SHA256: bfe89772864d633fb1f315b48b1edc63acb44d5b96513689d6c8cfe7ea2322d8
+Section: python
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - file daemon Python plugin
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ This package provides the Python plugin for the filedaemon.
+
+Package: bareos-storage
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 667
+Pre-Depends: debconf (>= 1.4.30) | debconf-2.0, adduser
+Depends: bareos-common (= 26.0.0~pre1810.f7376a7a1-4), lsb-base (>= 3.2-13), lsof, libc6 (>= 2.38), libgcc-s1 (>= 3.0), libstdc++6 (>= 14)
+Recommends: bareos-tools
+Conflicts: bacula-sd
+Breaks: bareos-storage-tape (<< 14.2.6~)
+Replaces: bacula-sd
+Filename: ./amd64/bareos-storage_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 233100
+MD5sum: a044261bcda24481977274696ce99de2
+SHA1: 7359b978625b5c1c3549c6b1a19679f227a7d4f2
+SHA256: 762dc59f8e468d10f96ef5ab33d51da779fbdda0d6a67e305ee915a149d4ca6d
+Section: admin
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - storage daemon
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ The storage daemon performs the storage and recovery of the file
+ attributes and data to the physical media; in other words, it is
+ responsible for reading and writing the backups.
+ .
+ It runs on the machine which has access to the backup device(s) - usually
+ a tape drive, but alternatively other storage media, such as files.
+
+Package: bareos-storage-dedupable
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 336
+Pre-Depends: debconf (>= 1.4.30) | debconf-2.0
+Depends: bareos-common (= 26.0.0~pre1810.f7376a7a1-4), bareos-storage (= 26.0.0~pre1810.f7376a7a1-4), lsb-base (>= 3.2-13), libc6 (>= 2.33), libgcc-s1 (>= 3.0), libstdc++6 (>= 13)
+Filename: ./amd64/bareos-storage-dedupable_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 124544
+MD5sum: 3cfd034afaffb0ab07617c186c17e21c
+SHA1: e3ec19a823ad063cd654b4ceef5c0170a3350d15
+SHA256: 185873da762dc25f675e07e5c951cfd524477d9d55c9f60708b0a4517c6b31dd
+Section: admin
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - storage daemon DEDUPABLE backend
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ This package contains the Storage backend for DEDUPABLE files.
+ This package is only required, when a resource "Archive Device = dedup"
+ should be used by the Bareos Storage Daemon.
+
+Package: bareos-storage-dplcompat
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 331
+Pre-Depends: debconf (>= 1.4.30) | debconf-2.0
+Depends: bareos-storage (= 26.0.0~pre1810.f7376a7a1-4), bareos-common, libc6 (>= 2.38), libfmt10 (>= 10.1.1+ds1), libgcc-s1 (>= 3.0), libstdc++6 (>= 11)
+Filename: ./amd64/bareos-storage-dplcompat_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 121480
+MD5sum: 9351ce214c38508fece44cc519f8ef96
+SHA1: 71a4495c2fe98c6f9beed9d7bef0ab3c581e23a0
+SHA256: c35036e03b5b9ce2c498d9ba91289c3a22b507dcc5c68db58a5879003237c2fd
+Section: admin
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - storage daemon droplet compatible backend
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ This package provides the dplcompat backend for the storage daemon.
+
+Package: bareos-storage-fifo
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 203
+Pre-Depends: debconf (>= 1.4.30) | debconf-2.0
+Depends: bareos-common (= 26.0.0~pre1810.f7376a7a1-4), bareos-storage (= 26.0.0~pre1810.f7376a7a1-4), lsb-base (>= 3.2-13), libc6 (>= 2.14), libgcc-s1 (>= 3.0), libstdc++6 (>= 11)
+Filename: ./amd64/bareos-storage-fifo_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 73724
+MD5sum: 8cea25bdba7f6757109ebd7848925f41
+SHA1: c9b85ce55fde17e0cdc2e5e6ef1fc1fd711abf22
+SHA256: 0ca719453b4b0de5e8aea61c039c59fda9f140ba6b4e36f0c6e8fe7f71b6a7bb
+Section: admin
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - storage daemon FIFO backend
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ This package contains the Storage backend for FIFO files.
+ This package is only required, when a resource "Archive Device = fifo"
+ should be used by the Bareos Storage Daemon.
+
+Package: bareos-storage-python-plugins-common
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 166
+Pre-Depends: debconf (>= 1.4.30) | debconf-2.0
+Depends: bareos-common (= 26.0.0~pre1810.f7376a7a1-4)
+Filename: ./amd64/bareos-storage-python-plugins-common_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 65196
+MD5sum: b839317b2668c4a8ab06400fc997af38
+SHA1: b2e6fa453a785ef3c9636f4dafcde4a6392c3861
+SHA256: fe5e2d4eeed5bd0d74b323e0ba356e26b60edde92dd688aaccdcfd113cc0f526
+Section: python
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - storage daemon Python plugin common files
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ This package provides common files for Python storagedaemon plugins.
+
+Package: bareos-storage-python3-plugin
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 245
+Pre-Depends: debconf (>= 1.4.30) | debconf-2.0
+Depends: bareos-common (= 26.0.0~pre1810.f7376a7a1-4), bareos-storage (= 26.0.0~pre1810.f7376a7a1-4), bareos-storage-python-plugins-common (= 26.0.0~pre1810.f7376a7a1-4), libc6 (>= 2.34), libfmt10 (>= 10.1.1+ds1), libgcc-s1 (>= 3.0), libpython3.13 (>= 3.13.0~rc3), libstdc++6 (>= 14)
+Conflicts: bareos-storage-python-plugin
+Replaces: bareos-storage-python-plugin
+Provides: bareos-storage-python-plugin (= 26.0.0~pre1810.f7376a7a1-4)
+Filename: ./amd64/bareos-storage-python3-plugin_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 90068
+MD5sum: 01623183790f00f73848dd253ca95670
+SHA1: 5ee0876eec8f4a98545dad7c73e82dc13ac0745d
+SHA256: 43f3c4e105d7dcc04d5f81993eb8fd27aa0bfe4d09bc91905bb376860e41e39c
+Section: python
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - storage daemon Python plugin
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ This package provides the Python plugin for the storage daemon.
+
+Package: bareos-storage-tape
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 1036
+Pre-Depends: debconf (>= 1.4.30) | debconf-2.0, adduser
+Depends: bareos-common (= 26.0.0~pre1810.f7376a7a1-4), bareos-storage (= 26.0.0~pre1810.f7376a7a1-4), lsb-base (>= 3.2-13), mtx, libc6 (>= 2.38), libgcc-s1 (>= 3.0), libstdc++6 (>= 14)
+Recommends: mt-st
+Suggests: scsitools, sg3-utils
+Breaks: bareos-storage (<< 14.2.6~)
+Replaces: bareos-storage (<< 14.2.6~)
+Filename: ./amd64/bareos-storage-tape_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 298508
+MD5sum: 6d5a7f9e3c9a87e61c98bb8529e93349
+SHA1: af3b42e8605134e4304e64b614bf9ee1de4ebec2
+SHA256: a6268507a77b5222066c8b93b4157fc9419d99a090f50087717ce6951f917ad9
+Section: admin
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - storage daemon tape support
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ The storage daemon performs the storage and recovery of the file
+ attributes and data to the physical media; in other words, it is
+ responsible for reading and writing the backups.
+ .
+ It runs on the machine which has access to the backup device(s) - usually
+ a tape drive, but alternatively other storage media, such as files.
+ .
+ This adds the tape specific support files for the storage daemon.
+
+Package: bareos-tools
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 3690
+Pre-Depends: debconf (>= 1.4.30) | debconf-2.0
+Depends: bareos-common (= 26.0.0~pre1810.f7376a7a1-4), libc6 (>= 2.38), libgcc-s1 (>= 3.0), libjansson4 (>= 2.14), libssl3t64 (>= 3.0.0), libstdc++6 (>= 14)
+Conflicts: bacula-sd, bacula-sd-mysql, bacula-sd-pgsql, bacula-sd-sqlite3
+Filename: ./amd64/bareos-tools_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 637088
+MD5sum: b12194dbef9d891f27e5062a528dc5ba
+SHA1: cc2a59a2698f9c538c7277de05d099056932faa6
+SHA256: 8259cb4181bb28c6269e13366b5552ded9127b0d241db0b0b59ccb9277dca31d
+Section: admin
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - common tools
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ This package provides some additional tools, mostly to work directly with
+ Bareos storage volumes.
+
+Package: bareos-traymonitor
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 691
+Depends: bareos-common (= 26.0.0~pre1810.f7376a7a1-4), libc6 (>= 2.38), libgcc-s1 (>= 3.0), libjansson4 (>= 2.14), libqt5core5t64 (>= 5.15.1), libqt5gui5t64 (>= 5.0.2) | libqt5gui5-gles (>= 5.0.2), libqt5widgets5t64 (>= 5.15.1), libstdc++6 (>= 14)
+Suggests: kde | gnome-desktop-environment
+Conflicts: bacula-traymonitor
+Replaces: bacula-traymonitor
+Filename: ./amd64/bareos-traymonitor_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 240304
+MD5sum: 237338e59bcbc09dcaf6e8c87d1a378f
+SHA1: 44695e07bb9266230fc59fedf2637ce967af04a3
+SHA256: 7be83eaa459f3b131c78cbf6af1549e999fe587f30a96884091ded348bc2095d
+Section: admin
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - tray monitor
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ This package provides a tray monitor for the Bareos backup system. It is
+ FreeDesktop-compatible, which means it will work under both KDE and
+ GNOME.
+ .
+ The monitor constantly displays the status of Bareos.
+
+Package: bareos-vadp-dumper
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 200
+Depends: bareos-vmware-vix-disklib, libc6 (>= 2.38), libjansson4 (>= 2.14)
+Filename: ./amd64/bareos-vadp-dumper_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 78704
+MD5sum: 0a589c11bc4d73b2c8432b9d9af86567
+SHA1: 09ecfcd14c1fd64005f414d76a6a9385db719c68
+SHA256: 344a0ab3f054d312f3ce2a59cac1dfc1fe97df4dac2a7a00e45c987a0708e541
+Section: admin
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: vStorage APIs for Data Protection Dumper program
+ Uses vStorage API to connect to VMWare and dump data like virtual disks snapshots
+ to be used by other programs.
+
+Package: bareos-vmware-plugin
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 368
+Depends: bareos-vadp-dumper (= 26.0.0~pre1810.f7376a7a1-4), bareos-common (= 26.0.0~pre1810.f7376a7a1-4), bareos-filedaemon-python3-plugin (= 26.0.0~pre1810.f7376a7a1-4)
+Filename: ./amd64/bareos-vmware-plugin_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 96684
+MD5sum: a2a7467fef7c33ca83eec94af1776863
+SHA1: 7085ae667ce801801e5179345c692ef943db0c4d
+SHA256: c64375c99fa3874b0bf6fd0229d6e3897bd53a6bcd2eaedff4af1ad952a385a8
+Section: admin
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Bareos VMware plugin
+ Uses the VMware API to take snapshots of running VMs and takes
+ full and incremental backup so snapshots. Restore of a snapshot
+ is currently supported to the origin VM.
+
+Package: bareos-vmware-vix-disklib
+Version: 9.0.0.0-24742305
+Architecture: amd64
+Maintainer: Bareos Team <packager@bareos.com>
+Installed-Size: 79317
+Filename: ./amd64/bareos-vmware-vix-disklib_9.0.0.0-24742305_amd64.deb
+Size: 16507028
+MD5sum: f609aa9b6b25732a05de927f93ec8a6c
+SHA1: 9692c7ef749004c93c9d58782def48447600bed0
+SHA256: 3b2cf6029267ae89df8ac2502e8bbb266acb4fb36ec8abcb7b1cdd01f085aa27
+Section: libs
+Priority: extra
+Homepage: https://www.vmware.com/support/developer/vddk/
+Description: VMware vix disklib distributable libraries
+ The Virtual Disk Development Kit (VDDK) is a collection of C/C++ libraries,
+ code samples, utilities, and documentation to help you create and access
+ VMware virtual disk storage. The VDDK is useful in conjunction with the
+ vSphere API for writing backup and recovery software, or similar applications.
+ This package only contains the redistributable code to comply with
+ http://www.vmware.com/go/vwssdk-redistribution-info
+
+Package: bareos-webui
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: all
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 156
+Depends: apt, bareos-webui-vue (= 26.0.0~pre1810.f7376a7a1-4)
+Filename: ./all/bareos-webui_26.0.0~pre1810.f7376a7a1-4_all.deb
+Size: 63780
+MD5sum: 3bfb8a1230ee93c0ef23d53259456208
+SHA1: 65cce8164cdc6d6ebde36a2710023f0d208ae047
+SHA256: e4398abaffe85dd408a76d9fddbd7f3a4b89233c66c41fb253a03a13b7938da3
+Section: metapackages
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Metapackage for the Vue-based Bareos WebUI
+ This package installs the Vue-based Bareos WebUI.
+
+Package: bareos-webui-new
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: all
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 154
+Depends: bareos-webui-vue (>= 26~), bareos-webui-vue (<< 27~)
+Filename: ./all/bareos-webui-new_26.0.0~pre1810.f7376a7a1-4_all.deb
+Size: 63116
+MD5sum: 45850e66463601ace3628576fefe7ade
+SHA1: 26f08b8a87d2b1cf1fe7ecafe178155c67915c4e
+SHA256: 365ee664cff3e20d15fa7e726dd512c7f047f7b9b4894491f60aa8c11bf4b65b
+Section: oldlibs
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Transitional package for the Vue-based Bareos WebUI
+ This package upgrades the Bareos 25.1 technical preview to bareos-webui-vue.
+ It can be removed after the upgrade.
+
+Package: bareos-webui-php
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: all
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 19856
+Depends: apache2, php-fpm (>= 7.3), php-intl, php-json, php-curl
+Conflicts: bareos-webui (<< 25.1.3~pre25)
+Replaces: bareos-webui (<< 25.1.3~pre25)
+Filename: ./all/bareos-webui-php_26.0.0~pre1810.f7376a7a1-4_all.deb
+Size: 2999924
+MD5sum: 88560a2da862a7da9b12c68c91a05db5
+SHA1: bfdc00045df6c479f9d3fa0e0a44b60cca0bfc40
+SHA256: 2050a5827b8281f53aea1ef61ce0109f1e720e113845aa0b14c6df9c56e81b5d
+Section: admin
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - PHP webui
+ This package contains the Bareos WebUI.
+
+Package: bareos-webui-proxy
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: amd64
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 791
+Depends: bareos-common (= 26.0.0~pre1810.f7376a7a1-4), libc6 (>= 2.38), libgcc-s1 (>= 3.0), libjansson4 (>= 2.14), libssl3t64 (>= 3.0.0), libstdc++6 (>= 14)
+Filename: ./amd64/bareos-webui-proxy_26.0.0~pre1810.f7376a7a1-4_amd64.deb
+Size: 287732
+MD5sum: 9428f1bda5493df8eb330f5c7198b808
+SHA1: 37d0807ca94b104a3689401ce5e28793a47e5466
+SHA256: bc1e6df4c2a387a2e48c19974f2c58494a0d32cd413c2714711ca52ec7b50fa3
+Section: admin
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - WebUI WebSocket proxy
+ Bareos is a set of programs to manage backup, recovery and verification of
+ data across a network of computers of different kinds.
+ .
+ This package provides bareos-webui-proxy, a C++ daemon that proxies
+ WebSocket connections between the Bareos WebUI and the Bareos Director
+ using the CRAM-MD5 authentication protocol.
+
+Package: bareos-webui-vue
+Source: bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: all
+Maintainer: Joerg Steffens <joerg.steffens@bareos.com>
+Installed-Size: 3649
+Depends: apache2, bareos-webui-proxy
+Conflicts: bareos-webui (<< 25.1.3~pre25), bareos-webui-new (<< 26~)
+Breaks: bareos-webui-php (<< 26.0.0~pre1810.f7376a7a1-4)
+Replaces: bareos-webui (<< 26.0.0~pre1810.f7376a7a1-4), bareos-webui-new (<< 26~), bareos-webui-php (<< 26.0.0~pre1810.f7376a7a1-4)
+Filename: ./all/bareos-webui-vue_26.0.0~pre1810.f7376a7a1-4_all.deb
+Size: 1714096
+MD5sum: ade449d5e3def3f3029c79f71b2a8dd9
+SHA1: 0540d64ac520ecb23e7c437bdc303c334ed6f0f1
+SHA256: ca99d17ba0f076ba542acebf7b3add3f4aaf6fab49abcfe290233d3dd968954b
+Section: admin
+Priority: optional
+Homepage: http://www.bareos.org/
+Description: Backup Archiving Recovery Open Sourced - Vue webui
+ This package contains the Vue-based Bareos WebUI.
+
+Package: python3-bareos
+Source: python-bareos
+Version: 26.0.0~pre1810.f7376a7a1-4
+Architecture: all
+Maintainer: Bareos Team <packager@bareos.com>
+Installed-Size: 144
+Depends: python3:any, python3-configargparse
+Filename: ./all/python3-bareos_26.0.0~pre1810.f7376a7a1-4_all.deb
+Size: 21324
+MD5sum: 6dea1457fa730c585f0f418c6cf4ca76
+SHA1: 599b710fa06e27a18de01fdd2a0eb8631d974ae2
+SHA256: f596d779c67c25f880f9ea4c6e910f4e1f533122a526a599762488a982cf96db
+Section: python
+Priority: optional
+Description: Backup Archiving REcovery Open Sourced - python module (Python 3)
+ This package contains a python module to interact with a Bareos backup system.
+ It also includes some tools based on this module.
+
