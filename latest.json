@@ -1,8 +1,14 @@
 {
-  "version": "2.57.0",
+  "version": "2.57.1",
   "date": "2026-12-22",
-  "kind": "minor",
+  "kind": "patch",
   "history": [
+    {
+      "version": "2.57.1",
+      "notes": "- **Windows ou Linux em cada VM, já na instalação do node_exporter.** Em host\n  Proxmox, o `instalar-node-exporter.sh instalar --configure` agora inclui o\n  coletor que publica `pve_vm_os_info` (sistema de cada VM, pelo tipo escolhido na\n  configuração do Proxmox). Só leitura, a cada 5 minutos, sem token e sem agente.\n  Um host já cobre o cluster inteiro. Onde o coletor avulso\n  (`instalar-vm-os.sh`) já estava instalado, ele só é atualizado. O `status`\n  mostra quantas VMs são Windows e Linux, e o `remover` tira o coletor.\n- **node_exporter com outra pasta de textfile.** Se o serviço já lia uma pasta\n  própria, os coletores passam a gravar nela; antes gravavam na pasta padrão e as\n  métricas não apareciam.",
+      "kind": "patch",
+      "date": "2026-12-22"
+    },
     {
       "version": "2.57.0",
       "notes": "- **Bareos 26, travado na versão aprovada.** O módulo Backup instala o Bareos\n  26.0.0 de uma cópia nossa dos pacotes oficiais da comunidade, com a\n  assinatura original do Bareos. O repositório público só guarda a versão do\n  momento, então dois NewOS instalados em dias diferentes podiam ficar com\n  versões diferentes, sem teste. O `apt` não troca mais a versão do Bareos\n  sozinho.\n- **Atualizar o Bareos pelo painel** (Backups › Ajustes › Versão do Bareos).\n  Quem está no 25 vê o aviso na Visão geral. O NewOS baixa os pacotes antes de\n  mexer em qualquer coisa, guarda uma cópia do catálogo e da configuração,\n  atualiza, converte o catálogo e confere se o Bareos responde. Rotinas,\n  clientes, histórico e volumes continuam. Não começa com backup em andamento\n  nem com pouco espaço em `/var`.\n- **Backup do sistema com catálogo de um Bareos anterior** é convertido na\n  restauração.\n- **Correção:** numa instalação nova, o destino padrão \"File\" podia ficar com o\n  nome do servidor no lugar do IP, e os clientes remotos não conectavam.\n- `scripts/bareos-mirror.sh` guarda a versão aprovada;\n  `scripts/dev/backup-upgrade-test.sh` testa a migração.",
