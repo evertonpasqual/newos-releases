@@ -1,8 +1,14 @@
 {
-  "version": "2.57.1",
-  "date": "2026-12-22",
-  "kind": "patch",
+  "version": "2.58.0",
+  "date": "2026-12-23",
+  "kind": "minor",
   "history": [
+    {
+      "version": "2.58.0",
+      "notes": "- **Automações › Snapshots agendados.** Escolha a VM (ou container), o dia e a hora\n  para **criar** ou **excluir** um snapshot no Proxmox. Na criação dá para marcar a\n  exclusão automática em outra data e guardar também a memória da VM.\n- **Confirmação de verdade:** o NewOS espera a tarefa terminar e confere na lista de\n  snapshots da VM. O resultado fica no histórico da tela; se falhar sai aviso por\n  e-mail, e o e-mail de sucesso é opcional em cada agendamento.\n- **Cuidados:** VM travada por backup ou Proxmox fora do ar, tenta de novo por 30\n  minutos. Se o NewOS estava desligado no horário, não executa depois de 1 hora. Na\n  exclusão, confere se é o mesmo snapshot que foi escolhido.\n- **Mesmo token, sem ser administrador:** a tela Conexões traz os comandos que somam\n  ao usuário só a permissão de snapshot (`VM.Snapshot`). O diagnóstico continua\n  apenas lendo.\n- **Prometheus › dashboards novos de Host e Ceph** para o Grafana: tela executiva por\n  host (o que fazer agora, temperatura, tráfego, partições e quem está consumindo) e\n  Ceph com um disco por OSD, pools e PGs. Valem para os modelos e para os botões\n  Grafana de cada host, cluster e Ceph; quem já importou precisa importar de novo.",
+      "kind": "minor",
+      "date": "2026-12-23"
+    },
     {
       "version": "2.57.1",
       "notes": "- **Windows ou Linux em cada VM, já na instalação do node_exporter.** Em host\n  Proxmox, o `instalar-node-exporter.sh instalar --configure` agora inclui o\n  coletor que publica `pve_vm_os_info` (sistema de cada VM, pelo tipo escolhido na\n  configuração do Proxmox). Só leitura, a cada 5 minutos, sem token e sem agente.\n  Um host já cobre o cluster inteiro. Onde o coletor avulso\n  (`instalar-vm-os.sh`) já estava instalado, ele só é atualizado. O `status`\n  mostra quantas VMs são Windows e Linux, e o `remover` tira o coletor.\n- **node_exporter com outra pasta de textfile.** Se o serviço já lia uma pasta\n  própria, os coletores passam a gravar nela; antes gravavam na pasta padrão e as\n  métricas não apareciam.",
