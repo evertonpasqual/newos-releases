@@ -1,8 +1,14 @@
 {
-  "version": "2.58.0",
+  "version": "2.59.0",
   "date": "2026-12-23",
   "kind": "minor",
   "history": [
+    {
+      "version": "2.59.0",
+      "notes": "- **Snapshots pelo NewOS Manager (1.78).** A equipe agenda, faz na hora ou cancela pelo\n  Manager; este NewOS executa com as mesmas regras da tela Snapshots agendados e devolve\n  o resultado. O endereço, o usuário e o token do Proxmox continuam só aqui.\n- **Telegram das Automações (Sistema › Notificações).** Um bot conta em um grupo o que as\n  Automações fazem: snapshot agendado, iniciado, concluído, com erro ou cancelado, e a\n  coleta do Proxmox. Dá para achar o grupo por um botão, escolher o que avisar e mandar um\n  teste. Funciona com o e-mail desligado e tem fila própria.\n- **Mensagem do Telegram editável pela tela**, uma para cada aviso, com variáveis (VM,\n  cluster, cliente, quem pediu e outras), prévia e volta ao padrão.\n- **Suspender ou desativar pelo Manager** agora também para os snapshots agendados, e a\n  desativação por completo apaga os tokens do Proxmox guardados pelo módulo Automações.\n- Snapshots agendados: campos de data e de busca com o mesmo tamanho dos outros.",
+      "kind": "minor",
+      "date": "2026-12-23"
+    },
     {
       "version": "2.58.0",
       "notes": "- **Automações › Snapshots agendados.** Escolha a VM (ou container), o dia e a hora\n  para **criar** ou **excluir** um snapshot no Proxmox. Na criação dá para marcar a\n  exclusão automática em outra data e guardar também a memória da VM.\n- **Confirmação de verdade:** o NewOS espera a tarefa terminar e confere na lista de\n  snapshots da VM. O resultado fica no histórico da tela; se falhar sai aviso por\n  e-mail, e o e-mail de sucesso é opcional em cada agendamento.\n- **Cuidados:** VM travada por backup ou Proxmox fora do ar, tenta de novo por 30\n  minutos. Se o NewOS estava desligado no horário, não executa depois de 1 hora. Na\n  exclusão, confere se é o mesmo snapshot que foi escolhido.\n- **Mesmo token, sem ser administrador:** a tela Conexões traz os comandos que somam\n  ao usuário só a permissão de snapshot (`VM.Snapshot`). O diagnóstico continua\n  apenas lendo.\n- **Prometheus › dashboards novos de Host e Ceph** para o Grafana: tela executiva por\n  host (o que fazer agora, temperatura, tráfego, partições e quem está consumindo) e\n  Ceph com um disco por OSD, pools e PGs. Valem para os modelos e para os botões\n  Grafana de cada host, cluster e Ceph; quem já importou precisa importar de novo.",
