@@ -1,8 +1,14 @@
 {
-  "version": "2.60.0",
+  "version": "2.61.0",
   "date": "2026-12-24",
   "kind": "minor",
   "history": [
+    {
+      "version": "2.61.0",
+      "notes": "- **Upgrade de VM com hora marcada** (Automações › Upgrade e energia). Escolha a VM, a CPU e\n  a memória novas e o horário: o NewOS desliga a VM, aplica, liga, confere e avisa no\n  Telegram, com a mudança e quanto tempo ela ficou fora do ar. Também liga e desliga VM.\n- **VM que não desliga em 10 minutos** leva hard stop, e o aviso diz isso. Dá para desmarcar\n  em cada agendamento.\n- **Se a VM não ligar com o tamanho novo**, o NewOS volta ao antigo, liga e conta o motivo.\n  Se ele reiniciar ou perder o Proxmox no meio, retoma de onde parou.\n- **Snapshots esquecidos:** procura no cluster os que têm mais de 7 dias; você marca quais\n  saem e quando.\n- O Proxmox precisa liberar um papel a mais, só para ligar, desligar e mudar CPU e memória\n  (comando em Automações › Conexões).",
+      "kind": "minor",
+      "date": "2026-12-24"
+    },
     {
       "version": "2.60.0",
       "notes": "- **Automações com visual novo.** O Diagnóstico Proxmox abre com os números no topo, uma\n  barra por cluster e filtro do que pede atenção, com a causa de cada item. Uso de CPU,\n  memória e storage aparece em barra.\n- **Snapshots agendados em passos**, com as VMs em cartões (ligada, desligada, container),\n  atalhos de horário, resumo antes de agendar e contagem do que deu certo na semana.\n- **Conexões em cartões**, com os comandos do Proxmox numerados e botão Copiar.\n- **Segurança: bibliotecas do painel atualizadas** (FastAPI, Starlette e python-multipart).\n  As antigas tinham falhas publicadas em que um pedido montado de propósito, vindo da rede\n  local, podia travar o painel. O servidor precisa de internet durante a atualização para\n  recebê-las; sem internet o painel atualiza e continua com as antigas.\n- **Login:** a senha certa sozinha não zera mais a conta de erros. Com duas etapas, ela só\n  zera depois do código certo.",
