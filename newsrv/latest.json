@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "date": "2026-12-25",
+  "kind": "minor",
+  "history": [
+    {
+      "version": "1.0.0",
+      "notes": "- **Central de métricas** com VictoriaMetrics 1.159.0, já incluído na ISO: recebe de todos os NewOS\n  e entrega ao Grafana.\n- **Disco só das métricas**, escolhido pela web. O sistema fica em outro disco, e o instalador nunca\n  apaga um disco que já tenha métricas. Dá para aumentar ou somar discos com a central no ar.\n- **Retenção de 1 a 12 meses**, ajustada pela web, com a previsão de quanto disco ela pede.\n- **HTTPS com usuário e senha** para cada NewOS e para cada Grafana. Quem envia só grava, quem lê só\n  consulta. Bloquear ou trocar a senha vale na hora.\n- **O que ocupa espaço**: métricas com mais séries, se alguém as consulta, e regras para não gravar\n  ou para tirar rótulos.\n- **Avisos** por e-mail e Telegram: banco parado, disco das métricas fora do ar ou enchendo, porta 443\n  sem resposta e certificado vencendo.\n- **Rede, discos, firewall, processos, tráfego, diagnóstico, backup do sistema e atualizações** iguais\n  aos do NewOS 2.61.0.",
+      "kind": "minor",
+      "date": "2026-12-25"
+    }
+  ]
+}
