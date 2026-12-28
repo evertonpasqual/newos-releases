@@ -1,8 +1,14 @@
 {
-  "version": "2.63.0",
+  "version": "2.63.1",
   "date": "2026-12-28",
-  "kind": "minor",
+  "kind": "patch",
   "history": [
+    {
+      "version": "2.63.1",
+      "notes": "- **Correção: a porta 9100 parava de responder ao pôr senha em host com ZFS**. Acontecia quando o node_exporter e o\n  zfs_exporter rodam com usuários diferentes (instalações antigas): a chave do certificado é uma só e ficava com o\n  grupo do último serviço configurado, então o outro não conseguia mais abri-la. Agora a chave é de um grupo próprio\n  (`newos-tls`), somado aos dois serviços. **Host que ficou assim na 2.63.0**: baixe o script de novo e rode\n  `proteger` outra vez; ele conserta, mesmo se o host reiniciou e o serviço não subiu mais, e mantém o certificado e a\n  senha.\n- O script confere as duas portas no fim, e avisa se alguma parou de responder (também no `status`).\n- **Prometheus › Alvos**: quando um host pede senha e a troca não dá certo, a tela mostra o motivo, em vez de só\n  pedir para aguardar, com o botão **Tentar agora**. E um host já resolvido, se pedir senha de novo, volta a ser tentado\n  logo, sem herdar a espera anterior.",
+      "kind": "patch",
+      "date": "2026-12-28"
+    },
     {
       "version": "2.63.0",
       "notes": "- **Senha e criptografia nos hosts do Prometheus**: até aqui, quem alcançava a porta 9100 de um host\n  lia todas as métricas dele. Agora o host só responde com a senha deste NewOS, e por HTTPS. Nos hosts\n  que já existem, rode `bash instalar-node-exporter.sh proteger`; nos novos, a opção `--proteger` já\n  vem no comando da tela. Vale para o node_exporter e para o zfs_exporter.\n- Não há senha para digitar nem guardar: o NewOS cria a dele, o script leva só o hash, e a coleta troca\n  sozinha em até 1 minuto, sem perder o histórico. Em Alvos, o cadeado mostra quem já está protegido.\n- O certificado de cada host fica registrado. Se mudar, a coleta para e a tela pede a conferência; o\n  NewOS nunca aceita outro sozinho. Dois NewOS podem ler o mesmo host, cada um com a sua senha.\n- **Automações**: a permissão dada no Proxmox aparece sozinha no NewOS e no Manager em alguns minutos,\n  sem clicar em Testar.\n- **Correção**: num NewOS desativado e reativado, ligar o Prometheus de novo falhava por falta da\n  configuração do SNMP.",
