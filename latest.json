@@ -1,8 +1,14 @@
 {
-  "version": "2.62.0",
-  "date": "2026-12-26",
+  "version": "2.63.0",
+  "date": "2026-12-28",
   "kind": "minor",
   "history": [
+    {
+      "version": "2.63.0",
+      "notes": "- **Senha e criptografia nos hosts do Prometheus**: até aqui, quem alcançava a porta 9100 de um host\n  lia todas as métricas dele. Agora o host só responde com a senha deste NewOS, e por HTTPS. Nos hosts\n  que já existem, rode `bash instalar-node-exporter.sh proteger`; nos novos, a opção `--proteger` já\n  vem no comando da tela. Vale para o node_exporter e para o zfs_exporter.\n- Não há senha para digitar nem guardar: o NewOS cria a dele, o script leva só o hash, e a coleta troca\n  sozinha em até 1 minuto, sem perder o histórico. Em Alvos, o cadeado mostra quem já está protegido.\n- O certificado de cada host fica registrado. Se mudar, a coleta para e a tela pede a conferência; o\n  NewOS nunca aceita outro sozinho. Dois NewOS podem ler o mesmo host, cada um com a sua senha.\n- **Automações**: a permissão dada no Proxmox aparece sozinha no NewOS e no Manager em alguns minutos,\n  sem clicar em Testar.\n- **Correção**: num NewOS desativado e reativado, ligar o Prometheus de novo falhava por falta da\n  configuração do SNMP.",
+      "kind": "minor",
+      "date": "2026-12-28"
+    },
     {
       "version": "2.62.0",
       "notes": "- **Métricas para o NewSRV por ordem do Manager**: o destino novo entra ao lado do antigo, com\n  usuário e senha só deste NewOS. O endereço e a senha são testados antes, e nada muda se falharem.\n  Tirar o antigo só com o novo em dia, e dá para desfazer.\n- O Manager mostra para onde este NewOS envia as métricas e se cada destino está em dia.\n- **Prometheus**: as métricas do próprio NewOS saem com o nome dele, e não mais com um nome igual\n  em todos os clientes.\n- **Firewall**: a tela diz com clareza quem pode usar o SSH e onde mudar.\n- **Celular e telas estreitas**: o menu não cobre mais a página.",
