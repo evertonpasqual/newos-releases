@@ -1,8 +1,14 @@
 {
-  "version": "2.65.0",
+  "version": "2.66.0",
   "date": "2026-12-29",
   "kind": "minor",
   "history": [
+    {
+      "version": "2.66.0",
+      "notes": "- **Sistema › Servidor › HTTPS do painel**: o painel passa a abrir em `https://` no **mesmo endereço e na mesma porta**, com\n  um certificado assinado pelo NewOS Manager para os IPs do servidor. Quem abrir com `http://` vai para `https://` sozinho.\n  Vem **desligado**: antes de ligar, instale o certificado da NewFront nos computadores (página `/certificado` do Manager,\n  uma vez por computador, vale para todos os NewOS). Também dá para ligar em lote pelo Manager.\n- A chave nasce no NewOS e nunca sai dele. O certificado vale 180 dias e **renova sozinho**, também quando um IP muda.\n  Para um IP que não está no servidor (um firewall na frente, por exemplo), use **Outros endereços**.\n- Se o servidor web recusar a mudança ou o painel não responder, o NewOS **volta para http sozinho**. Em emergência, no\n  console: `newos-https off`.\n- Os instaladores que os servidores dos clientes baixam (`/dl/`) continuam em http, para não depender do certificado.\n- Precisa do NewOS Manager 1.86 ou mais novo. Com um Manager anterior, nada muda.",
+      "kind": "minor",
+      "date": "2026-12-29"
+    },
     {
       "version": "2.65.0",
       "notes": "- **NBackup › Vencimentos**: o NewOS lê as licenças da FortiGate (FortiGuard, FortiCare, suporte de hardware) pela mesma API\n  do backup e avisa **60, 30 e 7 dias antes, e no dia**, por e-mail e Telegram. O que vence na mesma data vira um aviso só, e\n  a renovação é percebida sozinha. Para o que o equipamento não informa (Cisco, Huawei, VMware, assinatura do Proxmox), a\n  data é cadastrada na mesma tela. Se a leitura das licenças falhar, o backup da configuração não é afetado.\n- **Automações › Conexões: um comando só para liberar o Proxmox**. Cria o grupo `GRUPO_NEWOS`, o papel `ROLE_NEWOS` em `/`,\n  o usuário `newos@pve`, o token `automacoes` e o pool `newos-teste`. Pode rodar de novo quando uma versão pedir mais uma\n  permissão: o segredo do token não muda, e saem as permissões antigas dadas direto ao usuário.\n- **Teste de restauração**: com mais de um storage de backup, a tela não escolhe mais sozinha e avisa quando os backups são de\n  outro cluster (mesmos números, outras VMs). Um PBS com muitos backups, que demora a listar, não vira mais \"parou de responder\".\n- Corrigido: o aviso do Telegram ou do e-mail que chegava bem no fim do envio anterior esperava até 5 minutos.",
