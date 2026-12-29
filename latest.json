@@ -1,8 +1,14 @@
 {
-  "version": "2.67.1",
+  "version": "2.68.0",
   "date": "2026-12-29",
-  "kind": "patch",
+  "kind": "minor",
   "history": [
+    {
+      "version": "2.68.0",
+      "notes": "- **Visão geral** no lugar do Dashboard: mostra só o que pede uma ação, do mais urgente para o menos, cada linha com o botão\n  que abre a tela certa. Olha serviços, discos, backups, vencimentos, Prometheus, logs, automações, vulnerabilidades,\n  atualizações, certificado e contas. Ao lado, os vencimentos e agendamentos dos próximos 45 dias.\n- **Ciente**: tira um assunto da lista por 7 dias (dá para voltar); se piorar ou acontecer de novo, ele volta sozinho.\n- **Menu reorganizado** em Monitoramento, Backups, Operação, Rede e Sistema. Cada item abre com um clique, as telas dele\n  aparecem ao lado e viram abas dentro da tela. Os nomes dizem o que a tela faz (NBackup agora é **Equipamentos de rede**,\n  Bareos é **Máquinas e arquivos**). O número ao lado do item é a quantidade de assuntos pendentes. A busca aceita os nomes\n  antigos, e os endereços não mudaram.\n- **Avisos do OpenVAS** por e-mail e Telegram nunca saíam, por um erro no tipo do aviso. Agora existe o tipo\n  **Vulnerabilidades (OpenVAS)** em Sistema › Notificações.\n- Testes: a Visão geral e o menu entram no pipeline, com um serviço que falha de verdade.",
+      "kind": "minor",
+      "date": "2026-12-29"
+    },
     {
       "version": "2.67.1",
       "notes": "- **NBackup › Vencimentos**: as licenças da FortiGate não eram lidas quando o nome da empresa no contrato da Fortinet tinha\n  acento (a tela mostrava `'utf-8' codec can't decode byte`). O backup da configuração não era afetado; só a data ficava de fora.\n- O botão da tela passa a se chamar **Fazer o backup e ler as licenças**, que é o que ele sempre fez: as licenças são lidas\n  junto com cada backup, o diário inclusive.",
