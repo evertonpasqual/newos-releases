@@ -1,8 +1,14 @@
 {
-  "version": "2.68.0",
+  "version": "2.69.0",
   "date": "2026-12-29",
   "kind": "minor",
   "history": [
+    {
+      "version": "2.69.0",
+      "notes": "- **Login pela Microsoft no painel**, ligado pelo NewOS Manager (1.90) em quem já tem HTTPS. Cada pessoa entra com a própria conta e o\n  MFA da empresa. O painel confere sozinho a assinatura da Microsoft e a do Manager.\n- A senha local do administrador fica para **emergência**: volta a valer quando o Manager não responde há 5 minutos, quando a Microsoft\n  está fora ou quando o painel está sem HTTPS. Por conta, dá para manter a senha local (cliente que administra o próprio NewOS).\n- Reiniciar, terminal, agenda de energia e as outras ações que pediam a senha pedem **Confirmar na Microsoft** a quem entrou por ela.\n- **Auditoria completa**: toda alteração feita no painel fica registrada com o nome de quem fez, e segue para o Manager.\n- Console: `newos-link ms-desligar`, `ms-ligar` e `ms-esquecer`.\n- **Docker**: container que só roda uma tarefa e termina (como o que prepara o banco do OpenVAS) não aparece mais como \"com\n  problema\" na Visão geral nem nos avisos.",
+      "kind": "minor",
+      "date": "2026-12-29"
+    },
     {
       "version": "2.68.0",
       "notes": "- **Visão geral** no lugar do Dashboard: mostra só o que pede uma ação, do mais urgente para o menos, cada linha com o botão\n  que abre a tela certa. Olha serviços, discos, backups, vencimentos, Prometheus, logs, automações, vulnerabilidades,\n  atualizações, certificado e contas. Ao lado, os vencimentos e agendamentos dos próximos 45 dias.\n- **Ciente**: tira um assunto da lista por 7 dias (dá para voltar); se piorar ou acontecer de novo, ele volta sozinho.\n- **Menu reorganizado** em Monitoramento, Backups, Operação, Rede e Sistema. Cada item abre com um clique, as telas dele\n  aparecem ao lado e viram abas dentro da tela. Os nomes dizem o que a tela faz (NBackup agora é **Equipamentos de rede**,\n  Bareos é **Máquinas e arquivos**). O número ao lado do item é a quantidade de assuntos pendentes. A busca aceita os nomes\n  antigos, e os endereços não mudaram.\n- **Avisos do OpenVAS** por e-mail e Telegram nunca saíam, por um erro no tipo do aviso. Agora existe o tipo\n  **Vulnerabilidades (OpenVAS)** em Sistema › Notificações.\n- Testes: a Visão geral e o menu entram no pipeline, com um serviço que falha de verdade.",
