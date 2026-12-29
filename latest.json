@@ -1,8 +1,14 @@
 {
-  "version": "2.66.0",
+  "version": "2.67.0",
   "date": "2026-12-29",
   "kind": "minor",
   "history": [
+    {
+      "version": "2.67.0",
+      "notes": "- **Envio de arquivo só depois do login**: em Sistema › Backup (restaurar) e no importar do Prometheus, o servidor recebia o\n  arquivo inteiro, até 4 GB, antes de conferir o login. Quem estivesse na mesma rede conseguia encher o disco sem ter senha.\n  Agora o painel confere primeiro e recusa sem receber.\n- **NBackup › Vencimentos**: as licenças da FortiGate que ainda apareciam em inglês ganharam nome em português.\n- Corrigido: consultar um job de backup que não existe, ou com o módulo desligado, dava erro interno em vez da mensagem.\n- Teste novo e fixo antes de cada versão: passa por todas as telas e ações do painel sem login, com conta somente leitura e\n  com pedido vindo de outro site, e confere que nenhuma tela mostra senha ou chave guardada.",
+      "kind": "minor",
+      "date": "2026-12-29"
+    },
     {
       "version": "2.66.0",
       "notes": "- **Sistema › Servidor › HTTPS do painel**: o painel passa a abrir em `https://` no **mesmo endereço e na mesma porta**, com\n  um certificado assinado pelo NewOS Manager para os IPs do servidor. Quem abrir com `http://` vai para `https://` sozinho.\n  Vem **desligado**: antes de ligar, instale o certificado da NewFront nos computadores (página `/certificado` do Manager,\n  uma vez por computador, vale para todos os NewOS). Também dá para ligar em lote pelo Manager.\n- A chave nasce no NewOS e nunca sai dele. O certificado vale 180 dias e **renova sozinho**, também quando um IP muda.\n  Para um IP que não está no servidor (um firewall na frente, por exemplo), use **Outros endereços**.\n- Se o servidor web recusar a mudança ou o painel não responder, o NewOS **volta para http sozinho**. Em emergência, no\n  console: `newos-https off`.\n- Os instaladores que os servidores dos clientes baixam (`/dl/`) continuam em http, para não depender do certificado.\n- Precisa do NewOS Manager 1.86 ou mais novo. Com um Manager anterior, nada muda.",
