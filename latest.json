@@ -1,8 +1,14 @@
 {
-  "version": "2.70.0",
+  "version": "2.70.1",
   "date": "2026-12-30",
-  "kind": "minor",
+  "kind": "patch",
   "history": [
+    {
+      "version": "2.70.1",
+      "notes": "- **Login que voltava sozinho, sem mensagem:** quando a atualização do NewOS e a do Debian rodavam juntas, o banco de dados\n  estava reiniciando e a mudança da versão era pulada sem aviso. Agora a atualização espera o banco e confere se a mudança entrou.\n  Quem ficou assim volta ao normal só com esta atualização.\n- Se o banco não responder ou recusar a mudança, a atualização para, mantém a versão anterior e diz o motivo, também no Manager.\n- A tela de login mostra quando o erro é do servidor, em vez de recarregar em branco.",
+      "kind": "patch",
+      "date": "2026-12-30"
+    },
     {
       "version": "2.70.0",
       "notes": "- **Avisos no padrão único**, no e-mail, no Telegram e nos alertas do Prometheus: 🔴 ERRO (agir agora), 🟡 ALERTA (precisa de atenção),\n  🔵 AVISO (só para saber) e 🟢 OK (voltou). Toda mensagem diz o cliente, onde, desde quando e o que fazer.\n- **Telegram**: botão que abre a tela certa, `#Cliente` para juntar tudo do mesmo cliente, AVISO e OK sem som, e o OK responde à mensagem\n  do problema, com quanto durou.\n- **Problemas do servidor no Telegram**: backup, disco, serviços e segurança podem ir também para o grupo, com as mesmas categorias do\n  e-mail (Sistema › Notificações). Vem desmarcado, e funciona sem conta de e-mail.\n- **Vencimentos**: 60 dias é AVISO, 30 é ALERTA, 7 e o dia são ERRO, e a renovação manda um OK.\n- Quem já tinha mudado o texto de uma mensagem continua com o seu, nas Automações e no Prometheus.\n- OpenVAS: saiu a segunda linha de abas, que repetia a de cima.",
