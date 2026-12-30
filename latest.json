@@ -1,8 +1,14 @@
 {
-  "version": "2.69.0",
-  "date": "2026-12-29",
+  "version": "2.70.0",
+  "date": "2026-12-30",
   "kind": "minor",
   "history": [
+    {
+      "version": "2.70.0",
+      "notes": "- **Avisos no padrão único**, no e-mail, no Telegram e nos alertas do Prometheus: 🔴 ERRO (agir agora), 🟡 ALERTA (precisa de atenção),\n  🔵 AVISO (só para saber) e 🟢 OK (voltou). Toda mensagem diz o cliente, onde, desde quando e o que fazer.\n- **Telegram**: botão que abre a tela certa, `#Cliente` para juntar tudo do mesmo cliente, AVISO e OK sem som, e o OK responde à mensagem\n  do problema, com quanto durou.\n- **Problemas do servidor no Telegram**: backup, disco, serviços e segurança podem ir também para o grupo, com as mesmas categorias do\n  e-mail (Sistema › Notificações). Vem desmarcado, e funciona sem conta de e-mail.\n- **Vencimentos**: 60 dias é AVISO, 30 é ALERTA, 7 e o dia são ERRO, e a renovação manda um OK.\n- Quem já tinha mudado o texto de uma mensagem continua com o seu, nas Automações e no Prometheus.\n- OpenVAS: saiu a segunda linha de abas, que repetia a de cima.",
+      "kind": "minor",
+      "date": "2026-12-30"
+    },
     {
       "version": "2.69.0",
       "notes": "- **Login pela Microsoft no painel**, ligado pelo NewOS Manager (1.90) em quem já tem HTTPS. Cada pessoa entra com a própria conta e o\n  MFA da empresa. O painel confere sozinho a assinatura da Microsoft e a do Manager.\n- A senha local do administrador fica para **emergência**: volta a valer quando o Manager não responde há 5 minutos, quando a Microsoft\n  está fora ou quando o painel está sem HTTPS. Por conta, dá para manter a senha local (cliente que administra o próprio NewOS).\n- Reiniciar, terminal, agenda de energia e as outras ações que pediam a senha pedem **Confirmar na Microsoft** a quem entrou por ela.\n- **Auditoria completa**: toda alteração feita no painel fica registrada com o nome de quem fez, e segue para o Manager.\n- Console: `newos-link ms-desligar`, `ms-ligar` e `ms-esquecer`.\n- **Docker**: container que só roda uma tarefa e termina (como o que prepara o banco do OpenVAS) não aparece mais como \"com\n  problema\" na Visão geral nem nos avisos.",
