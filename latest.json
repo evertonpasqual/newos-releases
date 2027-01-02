@@ -1,8 +1,14 @@
 {
-  "version": "2.70.1",
-  "date": "2026-12-30",
-  "kind": "patch",
+  "version": "2.71.0",
+  "date": "2027-01-02",
+  "kind": "minor",
   "history": [
+    {
+      "version": "2.71.0",
+      "notes": "- **Revisão semanal dos clusters (Automações › Revisão semanal):** uma vez por semana o NewOS confere o Proxmox e lista as VMs\n  fora da rotina de backup, as que estão na rotina mas sem cópia boa há mais de 7 dias, os discos marcados para não entrar no\n  backup, os snapshots com mais de 7 dias e os storages quase cheios. Também mostra, sem contar como pendência, discos soltos e\n  VMs desligadas há muito tempo.\n- Vem ligada, no domingo às 22:00. O dia, o horário e os dois prazos mudam na tela, e **Revisar agora** roda na hora.\n- **Só lê:** quem exclui o snapshot ou põe a VM no backup é você. Pela lista dá para marcar os snapshots e agendar a exclusão, ou\n  deixar um item como está, com o motivo e por quanto tempo.\n- O resultado vai para o NewOS Manager (1.93) e, se as notificações estiverem ligadas, para o e-mail e o Telegram: um aviso por\n  revisão, só quando há o que fazer, e um OK quando tudo foi resolvido.\n- O que não deu para conferir (servidor parado, storage sem resposta, permissão faltando) aparece dito, em vez de sumir da lista.",
+      "kind": "minor",
+      "date": "2027-01-02"
+    },
     {
       "version": "2.70.1",
       "notes": "- **Login que voltava sozinho, sem mensagem:** quando a atualização do NewOS e a do Debian rodavam juntas, o banco de dados\n  estava reiniciando e a mudança da versão era pulada sem aviso. Agora a atualização espera o banco e confere se a mudança entrou.\n  Quem ficou assim volta ao normal só com esta atualização.\n- Se o banco não responder ou recusar a mudança, a atualização para, mantém a versão anterior e diz o motivo, também no Manager.\n- A tela de login mostra quando o erro é do servidor, em vez de recarregar em branco.",
